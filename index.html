@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<title>Üreten Türkiye: Gelenekten Geleceğe — Ülkem Yanımda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Montserrat:wght@700;800;900&family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@700;800&display=swap&subset=latin,latin-ext" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+<style>
+:root{
+  /* Anadolu Turkuazı & Gelecek Laciverti Paleti (MEB Uyumlu - Yeşil/Kırmızı/Sarı yan yana kullanılmaz) */
+  --navy:#0F172A;
+  --navy-2:#1E293B;
+  --navy-3:#334155;
+  --turq:#0D9488;
+  --turq-bright:#14B8A6;
+  --turq-soft:#CCFBF1;
+  --sky:#0284C7;
+  --sky-bright:#38BDF8;
+  --sky-soft:#E0F2FE;
+  --indigo:#4F46E5;
+  --indigo-soft:#E0E7FF;
+  --plum:#7C3AED;
+  --plum-soft:#EDE9FE;
+  --amber:#D97706;
+  --gold:#F59E0B;
+  --gold-soft:#FEF3C7;
+  --coral:#EA580C;
+  --coral-soft:#FFEDD5;
+  --crimson:#D22027;
+  --rose-soft:#FFE4E6;
+  --ink:#0F172A;
+  --muted:#475569;
+  --line:#CBD5E1;
+  --bg:#F0F9FF;
+  --paper:#FFFFFF;
+  --shadow:0 16px 38px rgba(15,23,42,.10);
+  --shadow-hard:0 5px 0 #0F172A;
+  --fd:'Montserrat',system-ui,sans-serif;
+  --fb:'Nunito',system-ui,sans-serif;
+  --fs:'Playfair Display',Georgia,serif;
+  --fm:'JetBrains Mono',monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at 12% 14%, #E0F2FE 0%, transparent 45%),
+             radial-gradient(circle at 88% 12%, #CCFBF1 0%, transparent 40%),
+             linear-gradient(180deg, #F0F9FF 0%, #F8FAFC 55%, #EFF6FF 100%);
+  color:var(--ink);
+  font-family:var(--fb);
+  overflow-x:hidden;
+  padding-top:68px;
+  padding-bottom:94px;
+}
+button,a,input{font-family:inherit}
+button{cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+h1,h2,h3,h4,.fd{font-family:var(--fd)}
+.fs{font-family:var(--fs)}
+.fm{font-family:var(--fm)}
+
+/* Arka Plan Dekor Katmanı — Tıklamaları asla engellemez */
+#bg-orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.26;pointer-events:none;animation:orbFloat 12s ease-in-out infinite alternate}
+@keyframes orbFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(28px,-24px) scale(1.08)}}
+
+/* Sabit Sol Üst Logo + Koyu Lacivert Üst Komuta Barı (Beyaz yazılı orjinal.svg için kusursuz kontrast!) */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:62px;z-index:160;
+  background:rgba(15,23,42,.95);backdrop-filter:blur(12px);
+  border-bottom:2.5px solid rgba(56,189,248,.35);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px 0 18px;gap:10px;
+  box-shadow:0 8px 24px rgba(15,23,42,.22);
+}
+.fixed-logo-wrap{
+  display:flex;align-items:center;gap:10px;
+  pointer-events:none;flex-shrink:0;
+}
+.fixed-logo{
+  height:40px;width:auto;max-width:155px;object-fit:contain;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));
+  pointer-events:none;
+}
+.logo-fallback{
+  display:none;align-items:center;gap:6px;
+  font-family:var(--fd);font-weight:900;font-size:15px;color:#fff;letter-spacing:.03em;
+}
+.topbar-center{
+  display:flex;align-items:center;gap:8px;min-width:0;
+}
+.week-tag{
+  font-family:var(--fm);font-size:11.5px;font-weight:800;
+  color:#CCFBF1;background:rgba(13,148,136,.28);border:1.5px solid rgba(20,184,166,.55);
+  padding:4px 11px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hud-group{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.hud-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);
+  color:#F8FAFC;border-radius:999px;padding:5px 11px;
+  font-family:var(--fm);font-size:12.5px;font-weight:800;white-space:nowrap;
+  transition:transform .2s,background .2s;
+}
+.hud-pill.bump{animation:hudBump .45s ease}
+@keyframes hudBump{45%{transform:scale(1.18);background:var(--turq)}}
+.hud-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);
+  color:#fff;font-size:16px;display:inline-flex;align-items:center;justify-content:center;
+  transition:.15s;
+}
+.hud-btn:hover{background:var(--turq);border-color:var(--turq-bright);transform:translateY(-1px)}
+.hud-btn.muted{background:rgba(210,32,39,.35);border-color:#FCA5A5}
+
+/* Yüzen Alt Görev Çubuğu (Gate Dock) */
+.stage-dock{
+  position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:150;
+  display:flex;align-items:center;gap:6px;padding:7px 11px;
+  background:rgba(15,23,42,.95);backdrop-filter:blur(12px);
+  border:2px solid rgba(56,189,248,.4);border-radius:999px;
+  box-shadow:0 14px 36px rgba(15,23,42,.35);
+  max-width:96vw;overflow-x:auto;scrollbar-width:none;
+}
+.stage-dock::-webkit-scrollbar{display:none}
+.dock-step{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  font-family:var(--fd);font-size:12px;font-weight:800;color:#94A3B8;
+  background:rgba(255,255,255,.06);white-space:nowrap;transition:.18s;border:1.5px solid transparent;
+}
+.dock-step:hover{color:#fff;background:rgba(255,255,255,.14)}
+.dock-step.active{background:var(--turq-bright);color:#0F172A;border-color:#fff}
+.dock-step.done{background:rgba(2,132,199,.28);color:#7DD3FC;border-color:rgba(56,189,248,.6)}
+.dock-sep{width:1px;height:22px;background:rgba(255,255,255,.18);flex-shrink:0}
+
+/* Ana Alan & Ekran Geçişleri */
+.wrap{max-width:1200px;margin:0 auto;padding:14px 18px 28px}
+.view{display:none;animation:viewIn .4s cubic-bezier(.2,.85,.25,1)}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Seslendirme (Hoparlör) Butonları */
+.say-btn{
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:40px;height:40px;min-width:40px;border-radius:12px;
+  background:var(--gold);color:var(--navy);font-size:18px;
+  border:2px solid var(--navy);box-shadow:0 3.5px 0 var(--navy);
+  transition:.14s;
+}
+.say-btn:hover{transform:translateY(-2px);background:#FBBF24}
+.say-btn:active{transform:translateY(2px);box-shadow:none}
+.say-btn.sm{width:32px;height:32px;min-width:32px;font-size:14px;border-radius:9px;box-shadow:0 2.5px 0 var(--navy)}
+.say-btn.speaking{background:var(--sky);color:#fff;animation:spkPulse .55s infinite alternate}
+@keyframes spkPulse{to{transform:scale(1.12)}}
+
+/* Ortak Butonlar & Kartlar */
+.card{
+  background:var(--paper);border:2.5px solid var(--navy);border-radius:22px;
+  box-shadow:var(--shadow);position:relative;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:14px;font-family:var(--fd);font-size:15.5px;font-weight:800;
+  border:2.5px solid var(--navy);box-shadow:0 4.5px 0 var(--navy);transition:.14s;text-decoration:none;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(2.5px);box-shadow:0 1px 0 var(--navy)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn-turq{background:var(--turq);color:#fff}
+.btn-sky{background:var(--sky);color:#fff}
+.btn-indigo{background:var(--indigo);color:#fff}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-sm{padding:8px 15px;font-size:13.5px;border-radius:11px;box-shadow:0 3px 0 var(--navy)}
+
+/* Yönerge Bandı */
+.guide-bar{
+  display:flex;align-items:center;gap:14px;margin-bottom:16px;
+  padding:13px 18px;border-radius:18px;background:#fff;
+  border:2.5px solid var(--navy);box-shadow:0 5px 0 rgba(15,23,42,.12);
+}
+.guide-badge{
+  font-family:var(--fm);font-size:12px;font-weight:800;letter-spacing:.04em;
+  padding:6px 12px;border-radius:10px;background:var(--navy);color:var(--sky-bright);
+  white-space:nowrap;flex-shrink:0;
+}
+.guide-bar p{flex:1;font-size:15.5px;font-weight:800;line-height:1.42;color:var(--navy)}
+
+/* Geri Bildirim Bandı */
+.fb-box{
+  margin-top:14px;padding:13px 18px;border-radius:16px;font-size:15px;font-weight:800;
+  display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  animation:viewIn .25s ease;
+}
+.fb-box.show{display:flex}
+.fb-box.ok{background:var(--turq-soft);border:2px solid var(--turq);color:#115E59}
+.fb-box.err{background:var(--rose-soft);border:2px solid var(--crimson);color:#9F1239}
+.fb-box.info{background:var(--sky-soft);border:2px solid var(--sky);color:#075985}
+
+/* ==================== GİRİŞ EKRANI: İNFOGRAFİK KARŞILAMA ==================== */
+.intro-grid{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;align-items:stretch;
+}
+.intro-hero{
+  padding:clamp(22px,3vw,34px);
+  background:linear-gradient(145deg, #0F172A 0%, #162B4D 58%, #0F4C5C 100%);
+  color:#fff;border:2.5px solid var(--navy);border-radius:26px;
+  box-shadow:0 18px 42px rgba(15,23,42,.22);
+  position:relative;overflow:hidden;
+}
+.intro-hero::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;
+  border-radius:50%;background:radial-gradient(circle, rgba(20,184,166,.35), transparent 70%);
+  pointer-events:none;
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;
+  background:rgba(56,189,248,.18);border:1.5px solid rgba(56,189,248,.5);
+  color:#BAE6FD;font-family:var(--fm);font-size:12px;font-weight:800;margin-bottom:12px;
+}
+.hero-title{
+  font-size:clamp(28px,4vw,44px);line-height:1.1;font-weight:900;margin-bottom:12px;
+}
+.hero-title span{
+  background:linear-gradient(90deg, #5EEAD4, #38BDF8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lead{
+  display:flex;align-items:flex-start;gap:12px;margin-bottom:18px;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.15);
+  padding:12px 14px;border-radius:16px;
+}
+.hero-lead p{font-size:15.5px;line-height:1.55;color:#E2E8F0;font-weight:700}
+
+/* İnfografik 3 Sütun */
+.info-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:16px}
+.info-tile{
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);
+  border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:5px;
+  transition:transform .2s,background .2s;
+}
+.info-tile:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
+.info-tile .it-top{display:flex;align-items:center;justify-content:space-between}
+.info-tile .it-ic{font-size:26px}
+.info-tile strong{font-family:var(--fd);font-size:14.5px;color:#5EEAD4}
+.info-tile small{font-size:12.5px;line-height:1.38;color:#E2E8F0;font-weight:700}
+
+/* Dünya Zirvesi İstatistik Şeridi */
+.world-ticker{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.wt-chip{
+  font-family:var(--fd);font-size:12px;font-weight:800;
+  padding:6px 12px;border-radius:10px;
+  background:rgba(245,158,11,.18);border:1.5px solid rgba(245,158,11,.5);color:#FDE68A;
+}
+
+/* Sağ Kâşif Kayıt Kartı */
+.intro-form-card{
+  padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  background:linear-gradient(165deg, #FFFFFF 0%, #E0F2FE 100%);
+}
+.explorer-badge-box{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;
+  background:#fff;border:2px solid var(--navy);
+}
+.explorer-avatar{
+  width:56px;height:56px;border-radius:16px;background:var(--navy);color:#5EEAD4;
+  display:grid;place-items:center;font-size:30px;flex-shrink:0;
+}
+.name-input{
+  width:100%;padding:13px 16px;border-radius:14px;border:2.5px solid var(--navy);
+  font-size:18px;font-weight:800;color:var(--navy);background:#fff;
+  box-shadow:inset 0 2px 5px rgba(15,23,42,.08);
+}
+.name-input:focus{border-color:var(--turq);box-shadow:0 0 0 4px rgba(13,148,136,.2)}
+.route-preview{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.rp-item{
+  background:#fff;border:1.8px solid var(--line);border-radius:12px;padding:8px 10px;
+  display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--navy);
+}
+.rp-item span{font-size:19px}
+
+/* ==================== BÖLÜM 1: İNTERAKTİF TÜRKİYE HARİTASI ==================== */
+.map-mission-bar{
+  background:linear-gradient(135deg, #0F172A, #1E3A5F);color:#fff;
+  border:2.5px solid var(--navy);border-radius:20px;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-bottom:16px;box-shadow:0 10px 26px rgba(15,23,42,.18);
+}
+.mission-clue{display:flex;align-items:center;gap:12px;flex:1;min-width:250px}
+.mission-num{
+  font-family:var(--fm);font-size:12px;font-weight:800;
+  background:var(--gold);color:var(--navy);padding:5px 10px;border-radius:8px;white-space:nowrap;
+}
+.map-layout{
+  display:grid;grid-template-columns:1.45fr .75fr;gap:16px;align-items:start;
+}
+.map-stage-card{
+  background:linear-gradient(180deg, #DBEAFE 0%, #EFF6FF 45%, #E0F2FE 100%);
+  border:2.5px solid var(--navy);border-radius:24px;padding:12px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.map-svg-wrap{position:relative;width:100%;aspect-ratio:1000/460}
+#turkey-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 14px rgba(15,23,42,.18))}
+.reg-poly{
+  stroke:#FFFFFF;stroke-width:2.6;stroke-linejoin:round;cursor:pointer;
+  transition:filter .2s,transform .2s,stroke-width .2s;
+}
+.reg-poly:hover{filter:brightness(1.13);stroke-width:3.6}
+.reg-poly.selected{stroke:#0F172A;stroke-width:4;filter:brightness(1.12)}
+.reg-label{
+  font-family:var(--fd);font-weight:900;font-size:13.5px;fill:#FFFFFF;
+  text-anchor:middle;pointer-events:none;
+  paint-order:stroke;stroke:rgba(15,23,42,.72);stroke-width:3.5px;stroke-linejoin:round;
+  letter-spacing:.03em;
+}
+.sea-label{
+  font-family:var(--fs);font-style:italic;font-weight:700;font-size:14px;
+  fill:#0369A1;opacity:.62;pointer-events:none;letter-spacing:.12em;
+}
+/* Parlayan Şehir/Değer Pinleri */
+.map-pin{cursor:pointer;transition:transform .2s}
+.map-pin:hover .pin-core{transform:scale(1.22)}
+.pin-ring{
+  fill:none;stroke:#FDE047;stroke-width:2.5;
+  transform-box:fill-box;transform-origin:center;
+  animation:pinPulse 2s ease-out infinite;pointer-events:none;
+}
+@keyframes pinPulse{0%{transform:scale(.9);opacity:.95}100%{transform:scale(2.1);opacity:0}}
+.pin-core{
+  fill:#FFFFFF;stroke:#0F172A;stroke-width:2.4;
+  transform-box:fill-box;transform-origin:center;transition:transform .18s;
+}
+.pin-core.visited{fill:#CCFBF1;stroke:#0D9488;stroke-width:2.8}
+.pin-icon{font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin-city{
+  font-family:var(--fd);font-size:10.5px;font-weight:800;fill:#0F172A;
+  text-anchor:middle;pointer-events:none;
+  paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round;
+}
+
+/* Harita Bölge Filtre Düğmeleri */
+.region-pills{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center;
+}
+.reg-btn{
+  padding:6px 12px;border-radius:999px;font-family:var(--fd);font-size:12px;font-weight:800;
+  color:#fff;border:2px solid var(--navy);box-shadow:0 2.5px 0 var(--navy);transition:.15s;
+}
+.reg-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+/* Sağ Bilgi Kartı Paneli */
+.map-detail-card{
+  background:#fff;border:2.5px solid var(--navy);border-radius:24px;
+  overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;min-height:430px;
+}
+.md-photo{
+  position:relative;height:190px;background:#0F172A;overflow:hidden;
+}
+.md-photo img{width:100%;height:100%;object-fit:cover;display:block;animation:photoZoom .45s ease}
+@keyframes photoZoom{from{transform:scale(1.08);opacity:.3}to{transform:scale(1);opacity:1}}
+.md-photo-fb{
+  position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;background:linear-gradient(135deg,#0284C7,#0F172A);text-align:center;padding:12px;
+}
+.md-rank-badge{
+  position:absolute;top:10px;left:10px;
+  background:rgba(15,23,42,.92);color:#FDE68A;border:1.5px solid var(--gold);
+  padding:5px 11px;border-radius:999px;font-family:var(--fd);font-size:11.5px;font-weight:800;
+}
+.md-region-tag{
+  position:absolute;bottom:10px;right:10px;
+  background:rgba(255,255,255,.94);color:var(--navy);
+  padding:4px 10px;border-radius:8px;font-family:var(--fd);font-size:11.5px;font-weight:800;
+  border:1.5px solid var(--navy);
+}
+.md-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.md-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.md-head h3{font-size:19px;line-height:1.2;color:var(--navy)}
+.md-stat-wrap{
+  background:var(--sky-soft);border:1.8px solid #7DD3FC;border-radius:13px;padding:10px 12px;
+}
+.md-stat-label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;color:#0369A1;margin-bottom:5px}
+.md-bar{height:10px;background:#fff;border-radius:999px;overflow:hidden;border:1.5px solid #0284C7}
+.md-bar-fill{height:100%;background:linear-gradient(90deg, var(--turq), var(--sky));border-radius:999px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.md-desc{font-size:14.2px;line-height:1.52;color:#334155;font-weight:700}
+.md-mini-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.md-mini-chip{
+  padding:5px 10px;border-radius:999px;background:#F1F5F9;border:1.5px solid var(--line);
+  font-size:12px;font-weight:800;color:var(--navy);transition:.15s;
+}
+.md-mini-chip:hover,.md-mini-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ==================== BÖLÜM 2: GELENEKTEN GELECEĞE KÖPRÜSÜ ==================== */
+.ym-flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.flip-card{perspective:900px;height:190px;cursor:pointer}
+.flip-inner{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.25,.8,.25,1);
+}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:20px;border:2.5px solid var(--navy);box-shadow:0 5px 0 var(--navy);
+  padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;
+}
+.flip-front{background:linear-gradient(155deg, #FFFFFF, #E0F2FE)}
+.flip-front .ff-ic{font-size:44px;line-height:1}
+.flip-front h3{font-size:18px;color:var(--navy)}
+.flip-front small{font-size:12.5px;color:var(--sky);font-weight:800}
+.flip-back{
+  transform:rotateY(180deg);
+  background:linear-gradient(155deg, #0F172A, #164E63);color:#fff;
+  justify-content:space-between;text-align:left;
+}
+.flip-back p{font-size:13.8px;line-height:1.45;color:#E2E8F0;font-weight:700}
+
+/* Köprü Eşleştirme Alanı */
+.bridge-arena{
+  background:#fff;border:2.5px solid var(--navy);border-radius:24px;padding:18px;
+  box-shadow:var(--shadow);position:relative;
+}
+.bridge-cols{
+  display:grid;grid-template-columns:1fr 90px 1fr;gap:10px;align-items:stretch;position:relative;
+}
+.bridge-col{display:flex;flex-direction:column;gap:10px;z-index:2}
+.bridge-col-title{
+  text-align:center;font-family:var(--fd);font-size:13.5px;font-weight:900;
+  padding:7px 12px;border-radius:12px;color:#fff;
+}
+.bridge-node{
+  display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;
+  background:#F8FAFC;border:2.2px solid var(--navy);box-shadow:0 3.5px 0 var(--navy);
+  text-align:left;transition:.16s;cursor:pointer;position:relative;
+}
+.bridge-node:hover:not(.matched){transform:translateY(-2px);background:var(--sky-soft)}
+.bridge-node.selected{background:var(--gold-soft);border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,.35)}
+.bridge-node.matched{background:var(--turq-soft);border-color:var(--turq);opacity:.92;cursor:default;box-shadow:none}
+.bridge-node.wrong{animation:shake .38s;background:var(--rose-soft)}
+.bn-thumb{
+  width:52px;height:52px;border-radius:12px;object-fit:cover;border:2px solid var(--navy);flex-shrink:0;background:#0F172A;
+}
+.bn-icon{
+  width:46px;height:46px;border-radius:12px;background:var(--navy);color:#FDE68A;
+  display:grid;place-items:center;font-size:22px;flex-shrink:0;
+}
+.bn-text{flex:1;min-width:0}
+.bn-text strong{display:block;font-size:14px;color:var(--navy);line-height:1.25}
+.bn-text small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.28}
+#bridge-svg{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;
+}
+
+/* ==================== BÖLÜM 3: 3D TEKNOLOJİ HANGARI (THREE.JS) & GALERİ ==================== */
+.hangar-top{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:18px;align-items:stretch;
+}
+.three-card{
+  background:radial-gradient(circle at 50% 35%, #1E3A5F 0%, #0F172A 78%);
+  border:2.5px solid var(--navy);border-radius:24px;overflow:hidden;
+  box-shadow:0 16px 38px rgba(15,23,42,.24);position:relative;min-height:330px;
+}
+#three-canvas{width:100%;height:330px;display:block;cursor:grab}
+#three-canvas:active{cursor:grabbing}
+.three-hud-top{
+  position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;
+  pointer-events:none;flex-wrap:wrap;gap:8px;
+}
+.three-pill{
+  font-family:var(--fm);font-size:11.5px;font-weight:800;
+  padding:5px 11px;border-radius:999px;background:rgba(15,23,42,.82);
+  color:#5EEAD4;border:1.5px solid rgba(94,234,212,.45);
+}
+.three-domain-tabs{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  display:flex;gap:6px;background:rgba(15,23,42,.85);padding:5px;border-radius:999px;
+  border:1.5px solid rgba(56,189,248,.4);backdrop-filter:blur(8px);
+}
+.td-tab{
+  padding:6px 13px;border-radius:999px;font-family:var(--fd);font-size:12px;font-weight:800;
+  color:#CBD5E1;transition:.16s;white-space:nowrap;
+}
+.td-tab:hover{color:#fff}
+.td-tab.active{background:var(--turq-bright);color:#0F172A}
+
+/* Seçili Teknoloji Spot Kartı */
+.tech-spot{
+  background:#fff;border:2.5px solid var(--navy);border-radius:24px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+}
+.ts-photo{position:relative;height:185px;background:#0F172A;overflow:hidden}
+.ts-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ts-domain{
+  position:absolute;top:10px;left:10px;padding:5px 11px;border-radius:999px;
+  background:rgba(15,23,42,.9);color:#38BDF8;font-family:var(--fm);font-size:11.5px;font-weight:800;
+  border:1.5px solid rgba(56,189,248,.5);
+}
+.ts-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ts-body h3{font-size:20px;color:var(--navy)}
+.ts-why{
+  background:var(--turq-soft);border-left:4px solid var(--turq);
+  padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:800;color:#115E59;line-height:1.42;
+}
+
+/* Teknoloji Galeri Izgarası */
+.tech-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.filter-chips{display:flex;gap:7px;flex-wrap:wrap}
+.fchip{
+  padding:7px 14px;border-radius:999px;font-family:var(--fd);font-size:12.5px;font-weight:800;
+  background:#fff;border:2px solid var(--navy);color:var(--navy);transition:.15s;
+}
+.fchip.active{background:var(--navy);color:#5EEAD4}
+.tech-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.tech-card{
+  background:#fff;border:2.2px solid var(--navy);border-radius:16px;overflow:hidden;
+  box-shadow:0 4px 0 var(--navy);cursor:pointer;transition:.16s;text-align:left;
+  display:flex;flex-direction:column;
+}
+.tech-card:hover{transform:translateY(-3px);border-color:var(--sky)}
+.tech-card.active{border-color:var(--turq);box-shadow:0 0 0 3px rgba(13,148,136,.35)}
+.tc-img{height:92px;background:#0F172A;position:relative;overflow:hidden}
+.tc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.tc-check{
+  position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;
+  background:var(--turq);color:#fff;font-size:12px;display:none;place-items:center;font-weight:900;
+  border:1.5px solid #fff;
+}
+.tech-card.seen .tc-check{display:grid}
+.tc-info{padding:8px 9px}
+.tc-info strong{display:block;font-size:12.8px;color:var(--navy);line-height:1.2}
+.tc-info small{display:block;font-size:11px;color:var(--muted);font-weight:800;margin-top:2px}
+
+/* ==================== BÖLÜM 4: KARADA, HAVADA, DENİZDE, UZAYDA OYUNU ==================== */
+.domain-game-shell{
+  background:linear-gradient(155deg, #0F172A 0%, #172554 100%);
+  border:2.5px solid var(--navy);border-radius:26px;padding:22px;color:#fff;
+  box-shadow:0 18px 42px rgba(15,23,42,.24);
+}
+.dg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.dg-dots{display:flex;gap:5px;flex-wrap:wrap}
+.dg-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4)}
+.dg-dot.done{background:#14B8A6;border-color:#5EEAD4}
+.dg-dot.on{background:var(--gold);transform:scale(1.25);border-color:#fff}
+
+.dg-main{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:center}
+.dg-scanner{
+  background:rgba(255,255,255,.07);border:2px solid rgba(56,189,248,.45);
+  border-radius:20px;padding:14px;text-align:center;position:relative;
+  cursor:grab;user-select:none;touch-action:none;
+}
+.dg-scanner:active{cursor:grabbing}
+.dg-photo-frame{
+  height:230px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.2);
+  background:#020617;position:relative;margin-bottom:12px;
+}
+.dg-photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.dg-scan-line{
+  position:absolute;left:0;right:0;height:3px;background:#38BDF8;
+  box-shadow:0 0 14px #38BDF8;animation:scanMove 2.5s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes scanMove{from{top:6%}to{top:92%}}
+.dg-title-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.dg-title-row h3{font-size:24px;color:#F8FAFC}
+
+.dg-zones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.domain-zone{
+  padding:20px 14px;border-radius:20px;border:2.5px solid rgba(255,255,255,.28);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  text-align:center;transition:.16s;min-height:132px;position:relative;overflow:hidden;
+  box-shadow:0 6px 0 rgba(0,0,0,.35);
+}
+.domain-zone[data-d="kara"]{background:linear-gradient(145deg, #B45309, #D97706)}
+.domain-zone[data-d="hava"]{background:linear-gradient(145deg, #0369A1, #0284C7)}
+.domain-zone[data-d="deniz"]{background:linear-gradient(145deg, #0F766E, #0D9488)}
+.domain-zone[data-d="uzay"]{background:linear-gradient(145deg, #4338CA, #6D28D9)}
+.domain-zone:hover,.domain-zone.drag-over{transform:translateY(-4px) scale(1.02);border-color:#FDE047;box-shadow:0 0 0 4px rgba(253,224,71,.35)}
+.domain-zone:active{transform:translateY(2px)}
+.domain-zone .dz-ic{font-size:40px;line-height:1}
+.domain-zone strong{font-family:var(--fd);font-size:19px;letter-spacing:.04em}
+.domain-zone small{font-size:12.5px;opacity:.92;font-weight:700}
+
+.dg-fact-reveal{
+  margin-top:16px;padding:16px 18px;border-radius:18px;
+  background:linear-gradient(135deg, #CCFBF1, #E0F2FE);color:var(--navy);
+  border:2.5px solid #5EEAD4;display:none;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  animation:viewIn .3s ease;
+}
+.dg-fact-reveal.show{display:flex}
+
+/* ==================== BÖLÜM 5: DİJİTAL SERGİ BOYAMA ATÖLYESİ ==================== */
+.paint-layout{
+  display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start;
+}
+.paint-sidebar{
+  background:#fff;border:2.5px solid var(--navy);border-radius:22px;padding:16px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;
+}
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tpl-btn{
+  padding:9px 8px;border-radius:13px;border:2px solid var(--line);background:#F8FAFC;
+  font-family:var(--fd);font-size:12px;font-weight:800;color:var(--navy);
+  display:flex;flex-direction:column;align-items:center;gap:4px;transition:.15s;text-align:center;
+}
+.tpl-btn:hover{border-color:var(--sky);background:var(--sky-soft)}
+.tpl-btn.active{background:var(--navy);color:#5EEAD4;border-color:var(--navy)}
+.tpl-btn span{font-size:24px}
+
+.ref-thumb-card{
+  border-radius:14px;overflow:hidden;border:2px solid var(--navy);background:#0F172A;
+}
+.ref-thumb-card img{width:100%;height:110px;object-fit:cover;display:block}
+.ref-thumb-cap{
+  padding:6px 10px;font-size:11.5px;font-weight:800;color:#E2E8F0;
+  display:flex;align-items:center;justify-content:space-between;
+}
+
+.palette-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.swatch{
+  width:100%;aspect-ratio:1;border-radius:12px;border:2.5px solid var(--navy);
+  box-shadow:0 3px 0 var(--navy);transition:.14s;position:relative;
+}
+.swatch:hover{transform:scale(1.08)}
+.swatch.active{transform:scale(1.12);box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--navy)}
+
+.tool-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-btn{
+  padding:9px 10px;border-radius:12px;border:2px solid var(--navy);background:#F8FAFC;
+  font-family:var(--fd);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.tool-btn.active{background:var(--turq);color:#fff}
+
+.paint-canvas-card{
+  background:#fff;border:2.5px solid var(--navy);border-radius:24px;padding:16px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+}
+.art-stage{
+  position:relative;width:100%;aspect-ratio:16/10;
+  background:#FFFFFF;border:3px solid var(--navy);border-radius:18px;
+  overflow:hidden;box-shadow:inset 0 0 0 6px #F1F5F9;
+}
+#paint-svg{width:100%;height:100%;display:block}
+#paint-svg .paintable{cursor:pointer;transition:fill .18s ease}
+#paint-svg .paintable:hover{filter:brightness(.94)}
+#brush-canvas{
+  position:absolute;inset:0;width:100%;height:100%;touch-action:none;
+}
+#brush-canvas.pass-through{pointer-events:none}
+
+/* ==================== FİNAL: DİJİTAL SERGİ SERTİFİKASI ==================== */
+.cert-shell{
+  max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:16px;align-items:center;
+}
+.cert-frame{
+  width:100%;background:#FFFFFF;border:6px solid var(--navy);border-radius:26px;
+  overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.22);position:relative;
+}
+.cert-ribbon{
+  height:14px;display:flex;
+}
+.cert-ribbon div{flex:1}
+.cert-inner{
+  padding:clamp(22px,3.5vw,38px);
+  background:radial-gradient(circle at 10% 10%, #F0FDFA 0%, transparent 45%),
+             radial-gradient(circle at 90% 90%, #EFF6FF 0%, transparent 45%), #FFFFFF;
+  display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;
+}
+.cert-left{text-align:left}
+.cert-kicker{
+  display:inline-block;font-family:var(--fm);font-size:12px;font-weight:800;
+  background:var(--navy);color:#5EEAD4;padding:5px 12px;border-radius:999px;margin-bottom:10px;
+}
+.cert-left h1{font-family:var(--fs);font-size:clamp(26px,3.6vw,38px);color:var(--navy);line-height:1.12;margin-bottom:8px}
+.cert-student{
+  font-family:var(--fd);font-size:clamp(24px,3.2vw,34px);font-weight:900;color:var(--turq);
+  border-bottom:4px solid var(--gold);display:inline-block;padding-bottom:3px;margin:6px 0 12px;
+}
+.cert-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cbadge{
+  padding:6px 12px;border-radius:999px;background:var(--sky-soft);border:1.8px solid var(--sky);
+  font-family:var(--fd);font-size:12px;font-weight:800;color:#0369A1;
+}
+.cert-art-box{
+  background:#F8FAFC;border:2.5px dashed var(--turq);border-radius:18px;padding:12px;text-align:center;
+}
+.cert-art-box img{
+  width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-radius:12px;
+  border:2px solid var(--navy);margin-bottom:8px;
+}
+.cert-footer{
+  border-top:2px dashed var(--line);padding:12px 28px;background:#F8FAFC;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-family:var(--fm);font-size:12px;font-weight:800;color:var(--muted);
+}
+
+/* Yardımcı Efektler (Tıklama Engellemez!) */
+#confetti-canvas{position:fixed;inset:0;z-index:240;pointer-events:none}
+#toast{
+  position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);z-index:260;
+  background:var(--navy);color:#fff;border:2px solid var(--sky-bright);
+  padding:9px 20px;border-radius:999px;font-weight:800;font-size:14px;
+  opacity:0;pointer-events:none;transition:.28s;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.float-pts{
+  position:fixed;z-index:280;font-family:var(--fd);font-weight:900;font-size:24px;
+  color:var(--turq);text-shadow:0 2px 0 #fff, 0 0 12px rgba(255,255,255,.95);
+  pointer-events:none;animation:floatUp 1s ease-out forwards;
+}
+@keyframes floatUp{to{transform:translate(-50%,-54px);opacity:0}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:shake .38s}
+
+/* Mobil ve Tablet Uyum */
+@media(max-width:980px){
+  .intro-grid,.map-layout,.hangar-top,.dg-main,.paint-layout,.cert-inner{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:repeat(3,1fr)}
+  .ym-flip-grid{grid-template-columns:1fr}
+  .flip-card{height:165px}
+  .week-tag{display:none}
+}
+@media(max-width:640px){
+  body{padding-top:62px;padding-bottom:84px}
+  .topbar{padding:0 10px}
+  .fixed-logo{height:32px;max-width:118px}
+  .hud-pill.hide-sm{display:none}
+  .info-trio{grid-template-columns:1fr}
+  .bridge-cols{grid-template-columns:1fr;gap:14px}
+  .bridge-cols .bridge-spacer{display:none}
+  #bridge-svg{display:none}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .dg-zones{grid-template-columns:1fr 1fr}
+  .dock-step span.dt{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="bg-orbs" aria-hidden="true">
+  <div class="bg-orb" style="width:360px;height:360px;left:-90px;top:60px;background:#38BDF8"></div>
+  <div class="bg-orb" style="width:320px;height:320px;right:-80px;top:160px;background:#14B8A6;animation-delay:-4s"></div>
+  <div class="bg-orb" style="width:280px;height:280px;left:35%;bottom:-80px;background:#818CF8;animation-delay:-8s"></div>
+</div>
+
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- SABİT SOL ÜST LOGO & ÜST KOMUTA ÇUBUĞU -->
+<header class="topbar">
+  <div class="fixed-logo-wrap">
+    <img src="orjinal.svg" alt="Ülkem Yanımda Logo" class="fixed-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+    <span class="logo-fallback">🇹🇷 ÜLKEM YANIMDA</span>
+  </div>
+  <div class="topbar-center">
+    <span class="week-tag">🇹🇷 ÜRETEN TÜRKİYE: GELENEKTEN GELECEĞE</span>
+  </div>
+  <div class="hud-group">
+    <div class="hud-pill" id="hudScore" title="Toplam Puan">⭐ <span id="scoreVal">0</span></div>
+    <div class="hud-pill hide-sm" title="Kazanılan Rozetler">🏅 <span id="badgeVal">0</span>/5</div>
+    <div class="hud-pill hide-sm" title="Geçen Süre">⏱️ <span id="clockVal">00:00</span></div>
+    <button class="hud-btn" id="btnMute" type="button" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+    <button class="hud-btn" id="btnFull" type="button" title="Tam Ekran" aria-label="Tam Ekran">⛶</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== GİRİŞ EKRANI: İNFOGRAFİK KARŞILAMA ==================== -->
+  <section class="view active" id="v-intro">
+    <div class="intro-grid">
+      <div class="intro-hero">
+        <div class="hero-kicker">📅 12–18 ARALIK · TUTUM, YATIRIM VE TÜRK MALLARI HAFTASI</div>
+        <h1 class="hero-title">Üreten Türkiye:<br><span>Gelenekten Geleceğe</span></h1>
+
+        <div class="hero-lead">
+          <button class="say-btn" data-audio="giris_hosgeldin" data-text="Ülkem Yanımda dersine hoş geldin! Bu hafta Tutum, Yatırım ve Türk Malları Haftası. Ülkemizin yedi bölgesindeki dünya lideri ürünlerimizi, köklü kültürel mirasımızı ve karada, havada, denizde, uzayda gurur duyduğumuz yerli ve milli teknolojilerimizi birlikte keşfedecek, kendi dijital sergi eserimizi boyayacağız!" aria-label="Tanıtımı dinle">🔊</button>
+          <p>
+            Uzaklarda olsak da kalbimiz ve merakımız hep <strong>Türkiye</strong> ile! Bu interaktif yolculukta ülkemizin <strong>dünyada zirvede olan ürünlerini</strong>, köklü <strong>el sanatlarımızı</strong> ve geleceğe uzanan <strong>milli teknolojilerimizi</strong> keşfedeceksin.
+          </p>
+        </div>
+
+        <div class="info-trio">
+          <div class="info-tile">
+            <div class="it-top"><span class="it-ic">💧</span><button class="say-btn sm" data-audio="info_tutum" data-text="Tutum; suyumuzu, elektriğimizi, emeğimizi ve zamanımızı israf etmeden akıllıca kullanmaktır." aria-label="Tutum bilgisini dinle">🔊</button></div>
+            <strong>1. Tutum Nedir?</strong>
+            <small>Suyumuzu, enerjimizi ve emeğimizi israf etmeden özenle kullanmaktır.</small>
+          </div>
+          <div class="info-tile">
+            <div class="it-top"><span class="it-ic">🏗️</span><button class="say-btn sm" data-audio="info_yatirim" data-text="Yatırım; geleceğimiz için fabrikalar, bilim merkezleri, uydular ve temiz enerji tesisleri kurmaktır." aria-label="Yatırım bilgisini dinle">🔊</button></div>
+            <strong>2. Yatırım Nedir?</strong>
+            <small>Geleceğimiz için bilim merkezleri, fabrikalar ve enerji tesisleri kurmaktır.</small>
+          </div>
+          <div class="info-tile">
+            <div class="it-top"><span class="it-ic">🇹🇷</span><button class="say-btn sm" data-audio="info_yerli" data-text="Yerli ve Milli Üretim; fikri, tasarımı ve emeği Türkiye'ye ait ürünlerle dünyaya açılmaktır." aria-label="Yerli üretim bilgisini dinle">🔊</button></div>
+            <strong>3. Yerli &amp; Milli</strong>
+            <small>Tasarımı, aklı ve emeği ülkemize ait ürünlerle dünyaya açılmaktır.</small>
+          </div>
+        </div>
+
+        <div class="world-ticker" aria-label="Dünya Liderliklerimiz">
+          <span class="wt-chip">🥇 7 Tarım Ürününde Dünya 1.si</span>
+          <span class="wt-chip">🪨 Bor Rezervinde %73 · Dünya 1.si</span>
+          <span class="wt-chip">🧵 Dokuma Halı İhracatı · Dünya 1.si</span>
+          <span class="wt-chip">🛰️ Türksat 6A · KAAN · Togg</span>
+        </div>
+      </div>
+
+      <form class="card intro-form-card" id="startForm" autocomplete="off">
+        <div>
+          <div class="explorer-badge-box">
+            <div class="explorer-avatar">🧭</div>
+            <div>
+              <strong class="fd" style="font-size:16px;color:var(--navy);display:block">Dijital Sergi Kâşif Kartı</strong>
+              <small style="font-size:12.5px;color:var(--muted);font-weight:700">Adın sertifikanda ve boyama eserinde yer alacak!</small>
+            </div>
+            <button class="say-btn sm" type="button" data-audio="giris_ad" data-text="Keşfe başlamak için adını yaz ve Keşfe Başla düğmesine dokun!" aria-label="Yönergeyi dinle">🔊</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="studentName" class="fd" style="display:block;font-size:15px;font-weight:800;margin-bottom:7px;color:var(--navy)">👋 Kâşifin Adı Soyadı:</label>
+          <input class="name-input" id="studentName" type="text" maxlength="28" placeholder="Örn: Elif Yılmaz" required>
+          <small id="nameErr" style="display:block;min-height:18px;color:var(--crimson);font-weight:800;margin-top:4px"></small>
+        </div>
+
+        <div class="route-preview">
+          <div class="rp-item"><span>🗺️</span> 1. Türkiye Haritası</div>
+          <div class="rp-item"><span>🌉</span> 2. Miras Köprüsü</div>
+          <div class="rp-item"><span>🚀</span> 3. 3D Teknoloji Hangarı</div>
+          <div class="rp-item"><span>🛰️</span> 4. Görev Alanı Oyunu</div>
+          <div class="rp-item"><span>🎨</span> 5. Boyama Atölyesi</div>
+          <div class="rp-item"><span>🏅</span> 6. Dijital Sergi Belgesi</div>
+        </div>
+
+        <button class="btn btn-turq" type="submit" style="width:100%;font-size:17px;padding:15px">🚀 Keşfe Başla</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== BÖLÜM 1: İNTERAKTİF TÜRKİYE HARİTASI ==================== -->
+  <section class="view" id="v-map">
+    <div class="guide-bar">
+      <span class="guide-badge">BÖLÜM 1 · TÜRKİYE HARİTASI</span>
+      <p>Haritada parlayan şehirlere ve 7 bölgemize dokun! Gerçek fotoğrafları incele, ardından yukarıdaki <strong>5 Harita Kâşifi Görevini</strong> tamamla!</p>
+      <button class="say-btn" data-audio="b1_yonerge" data-text="Birinci bölüm! Gerçekçi Türkiye haritamızda yedi bölgemiz ve parlayan değerlerimiz seni bekliyor. İstediğin şehre dokunup dünya lideri ürünlerimizi incele, sonra harita kâşifi görevindeki ipucuna göre doğru şehri haritada bul!" aria-label="Yönergeyi dinle">🔊</button>
+    </div>
+
+    <div class="map-mission-bar">
+      <div class="mission-clue">
+        <span class="mission-num" id="mapMissionNum">GÖREV 1 / 5</span>
+        <p id="mapMissionText" style="font-size:15.5px;font-weight:800;line-height:1.38">İpucu yükleniyor...</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="say-btn sm" id="mapMissionSpk" aria-label="Görevi dinle">🔊</button>
+        <span class="hud-pill" style="background:rgba(20,184,166,.22);border-color:#5EEAD4">✨ Keşfedilen: <span id="mapExploredCount">0</span>/14</span>
+      </div>
+    </div>
+
+    <div class="map-layout">
+      <div class="map-stage-card">
+        <div class="map-svg-wrap">
+          <svg id="turkey-svg" viewBox="0 0 1000 460" role="img" aria-label="Türkiye 7 Bölge İnteraktif Değerler Haritası">
+            <defs>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#BAE6FD"/>
+                <stop offset="100%" stop-color="#E0F2FE"/>
+              </linearGradient>
+              <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="1000" height="460" rx="18" fill="url(#seaGrad)"/>
+            <!-- Deniz İsimleri -->
+            <text x="515" y="34" class="sea-label" text-anchor="middle">K A R A D E N İ Z</text>
+            <text x="36" y="295" class="sea-label" text-anchor="middle" transform="rotate(-90 36 295)">E G E  D E N İ Z İ</text>
+            <text x="370" y="438" class="sea-label" text-anchor="middle">A K D E N İ Z</text>
+            <text x="155" y="130" class="sea-label" font-size="10.5" text-anchor="middle">Marmara</text>
+
+            <!-- 7 COĞRAFİ BÖLGE (Gerçek koordinat projeksiyonlu, MEB renk uyumlu!) -->
+            <g id="regions-layer">
+              <g class="reg-group" data-reg="marmara">
+                <path class="reg-poly" data-reg="marmara" fill="#2563EB" d="M 61.6,68.8 L 76.2,53.6 L 105.2,51.3 L 141.6,53.6 L 158.5,78.7 L 187.6,96.1 L 193.9,97.9 L 190.0,110.7 L 168.2,109.5 L 139.1,111.8 L 114.9,113.6 L 98.0,134.0 L 56.8,166.0 L 76.2,136.9 L 54.4,132.8 L 47.1,125.2 L 61.6,99.0 L 61.6,68.8 Z"/>
+                <path class="reg-poly" data-reg="marmara" fill="#2563EB" d="M 195.8,97.9 L 219.1,100.2 L 255.4,101.9 L 279.6,106.0 L 282.0,136.9 L 257.8,160.1 L 245.7,177.6 L 216.6,183.4 L 185.2,187.5 L 151.2,202.6 L 112.5,208.5 L 76.2,206.7 L 52.0,198.0 L 48.6,179.4 L 61.6,160.1 L 85.9,144.4 L 112.5,145.6 L 134.3,140.9 L 168.2,146.8 L 195.8,142.7 L 209.4,127.0 L 233.6,125.8 L 207.0,121.1 L 192.9,109.5 L 195.8,97.9 Z"/>
+              </g>
+              <path class="reg-poly" data-reg="ege" fill="#0284C7" d="M 76.2,206.7 L 112.5,208.5 L 151.2,202.6 L 185.2,187.5 L 216.6,183.4 L 245.7,177.6 L 267.5,203.8 L 289.3,224.2 L 296.6,259.1 L 267.5,279.5 L 236.0,296.9 L 216.6,329.0 L 202.1,362.1 L 182.7,359.8 L 153.7,354.0 L 119.8,358.1 L 107.7,340.6 L 122.2,331.9 L 102.8,317.3 L 103.8,299.9 L 85.9,282.4 L 59.2,269.0 L 81.0,253.3 L 95.5,259.1 L 85.9,235.8 L 78.6,218.4 L 76.2,206.7 Z"/>
+              <path class="reg-poly" data-reg="akdeniz" fill="#EA580C" d="M 202.1,362.1 L 216.6,329.0 L 236.0,296.9 L 267.5,279.5 L 303.8,276.6 L 335.3,311.5 L 371.6,343.5 L 415.2,336.5 L 461.3,317.3 L 504.8,292.3 L 546.0,276.6 L 587.2,279.5 L 604.1,311.5 L 584.8,334.8 L 562.0,355.1 L 559.1,387.2 L 536.3,410.4 L 524.2,400.6 L 536.3,366.8 L 521.8,352.2 L 497.6,368.0 L 461.3,356.3 L 427.3,387.2 L 376.5,400.6 L 342.6,375.5 L 303.8,355.1 L 269.9,352.2 L 258.8,388.9 L 216.6,390.1 L 202.1,362.1 Z"/>
+              <path class="reg-poly" data-reg="ic_anadolu" fill="#D97706" d="M 245.7,177.6 L 257.8,160.1 L 294.1,148.5 L 340.2,140.9 L 395.9,136.9 L 451.6,146.8 L 500.0,160.1 L 553.3,158.4 L 606.6,163.1 L 640.5,183.4 L 628.4,221.3 L 601.7,250.4 L 587.2,279.5 L 546.0,276.6 L 504.8,292.3 L 461.3,317.3 L 415.2,336.5 L 371.6,343.5 L 335.3,311.5 L 303.8,276.6 L 267.5,279.5 L 296.6,259.1 L 289.3,224.2 L 267.5,203.8 L 245.7,177.6 Z"/>
+              <path class="reg-poly" data-reg="karadeniz" fill="#0D9488" d="M 279.6,106.0 L 306.2,92.0 L 342.6,71.1 L 386.2,54.8 L 439.5,51.3 L 487.9,47.8 L 512.1,71.1 L 546.0,90.3 L 587.2,97.9 L 625.9,110.7 L 667.1,108.3 L 709.2,109.5 L 749.5,107.2 L 788.2,86.2 L 800.3,78.7 L 836.6,80.4 L 834.2,115.3 L 797.9,129.3 L 749.5,144.4 L 705.9,158.4 L 662.3,166.0 L 640.5,183.4 L 606.6,163.1 L 553.3,158.4 L 500.0,160.1 L 451.6,146.8 L 395.9,136.9 L 340.2,140.9 L 294.1,148.5 L 257.8,160.1 L 282.0,136.9 L 279.6,106.0 Z"/>
+              <path class="reg-poly" data-reg="dogu_anadolu" fill="#4F46E5" d="M 640.5,183.4 L 662.3,166.0 L 705.9,158.4 L 749.5,144.4 L 797.9,129.3 L 834.2,115.3 L 836.6,80.4 L 889.9,84.5 L 904.5,131.0 L 938.4,166.0 L 955.3,187.5 L 935.9,218.4 L 928.7,259.1 L 948.0,305.7 L 954.3,333.0 L 906.9,338.9 L 863.3,327.2 L 836.6,303.9 L 800.3,274.8 L 754.3,257.4 L 708.3,264.9 L 662.3,276.6 L 621.1,288.2 L 587.2,279.5 L 601.7,250.4 L 628.4,221.3 L 640.5,183.4 Z"/>
+              <path class="reg-poly" data-reg="guneydogu" fill="#9333EA" d="M 587.2,279.5 L 621.1,288.2 L 662.3,276.6 L 708.3,264.9 L 754.3,257.4 L 800.3,274.8 L 836.6,303.9 L 863.3,327.2 L 836.6,338.9 L 788.2,342.3 L 727.7,344.7 L 669.5,361.0 L 623.5,354.0 L 584.8,362.1 L 562.0,355.1 L 584.8,334.8 L 604.1,311.5 L 587.2,279.5 Z"/>
+            </g>
+
+            <!-- Göller (Tuz Gölü & Van Gölü) -->
+            <path fill="#7DD3FC" stroke="#FFFFFF" stroke-width="1.6" pointer-events="none" d="M 391.0,230.0 L 407.0,225.9 L 413.8,247.5 L 405.5,257.4 L 392.5,243.4 Z"/>
+            <path fill="#7DD3FC" stroke="#FFFFFF" stroke-width="1.6" pointer-events="none" d="M 836.6,253.3 L 860.9,231.7 L 885.1,228.3 L 882.7,257.4 L 860.9,267.8 L 838.1,262.0 Z"/>
+
+            <!-- Bölge İsimleri -->
+            <text x="148" y="88" class="reg-label" font-size="12">MARMARA</text>
+            <text x="172" y="256" class="reg-label" font-size="13">EGE</text>
+            <text x="385" y="362" class="reg-label" font-size="13">AKDENİZ</text>
+            <text x="470" y="232" class="reg-label" font-size="14">İÇ ANADOLU</text>
+            <text x="515" y="106" class="reg-label" font-size="14">KARADENİZ</text>
+            <text x="802" y="218" class="reg-label" font-size="13.5">DOĞU ANADOLU</text>
+            <text x="724" y="316" class="reg-label" font-size="11.5">GÜNEYDOĞU</text>
+
+            <!-- Parlayan Değer Pinleri JS ile oluşturulur -->
+            <g id="pins-layer"></g>
+          </svg>
+        </div>
+
+        <div class="region-pills" id="regionPills"></div>
+        <div class="fb-box" id="fbMap"></div>
+      </div>
+
+      <!-- Sağ Animasyonlu Bilgi Ekranı -->
+      <aside class="map-detail-card" id="mapDetail">
+        <div class="md-photo">
+          <img id="mdImg" src="gorseller/findik.jpg" alt="Türkiye Değerleri" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="md-photo-fb" id="mdFb"><span style="font-size:48px" id="mdFbEmoji">🇹🇷</span><strong id="mdFbTitle">Değerlerimiz</strong></div>
+          <span class="md-rank-badge" id="mdRank">🥇 Dünya 1.si</span>
+          <span class="md-region-tag" id="mdRegTag">Karadeniz Bölgesi</span>
+        </div>
+        <div class="md-body">
+          <div class="md-head">
+            <div>
+              <small id="mdCity" style="color:var(--sky);font-weight:900;font-size:12.5px;display:block">📍 ORDU &amp; GİRESUN</small>
+              <h3 id="mdTitle">Karadeniz Fındığı</h3>
+            </div>
+            <button class="say-btn sm" id="mdSpk" aria-label="Bilgiyi dinle">🔊</button>
+          </div>
+
+          <div class="md-stat-wrap">
+            <div class="md-stat-label">
+              <span id="mdStatName">Dünya Üretim ve İhracat Gücü</span>
+              <span id="mdStatVal">Dünya 1.si</span>
+            </div>
+            <div class="md-bar"><div class="md-bar-fill" id="mdBarFill" style="width:92%"></div></div>
+          </div>
+
+          <p class="md-desc" id="mdDesc">Haritadaki parlayan şehirlere dokunarak ülkemizin dünyadaki zirve ürünlerini ve kültürel değerlerini inceleyebilirsin!</p>
+
+          <div>
+            <small style="display:block;font-weight:900;color:var(--muted);font-size:11.5px;margin-bottom:5px">BU BÖLGEDEKİ DEĞERLER:</small>
+            <div class="md-mini-list" id="mdRegItems"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== BÖLÜM 2: GELENEKTEN GELECEĞE KÖPRÜSÜ ==================== -->
+  <section class="view" id="v-bridge">
+    <div class="guide-bar">
+      <span class="guide-badge">BÖLÜM 2 · MİRAS KÖPRÜSÜ</span>
+      <p>Önce <strong>3 Bilgi Kartını</strong> çevirerek "Yerli ve Milli" kavramını öğren! Sonra sol taraftaki geleneksel değerimizle sağ taraftaki dünya başarısını eşleştir!</p>
+      <button class="say-btn" data-audio="b2_yonerge" data-text="İkinci bölüm! Önce üstteki üç kartı çevirerek yerli ve milli ne demek öğren. Ardından aşağıdaki köprü oyununda soldaki geleneksel mirasımızla sağdaki dünya liderliği başarısını eşleştirerek gelenekten geleceğe altın köprüler kur!" aria-label="Yönergeyi dinle">🔊</button>
+    </div>
+
+    <div class="ym-flip-grid" id="ymFlipGrid">
+      <div class="flip-card" data-fi="0" tabindex="0" role="button">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <span class="ff-ic">🌱</span>
+            <h3>Yerli Üretim Nedir?</h3>
+            <small>👆 Dokun ve çevir</small>
+          </div>
+          <div class="flip-face flip-back">
+            <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
+              <strong style="color:#5EEAD4">🌱 Yerli Üretim</strong>
+              <button class="say-btn sm" data-audio="kart_yerli" data-text="Yerli üretim, kendi toprağımızda yetiştirilen veya ülkemizdeki fabrikalarda emeğimizle üretilen ürünlerdir. Fındığımız, kuru incirimiz ve halılarımız dünyaya buradan gider!" aria-label="Dinle">🔊</button>
+            </div>
+            <p>Kendi toprağımızda yetişen veya ülkemizdeki atölye ve fabrikalarda emeğimizle üretilen değerlerdir.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-fi="1" tabindex="0" role="button">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <span class="ff-ic">🇹🇷</span>
+            <h3>Milli Teknoloji Nedir?</h3>
+            <small>👆 Dokun ve çevir</small>
+          </div>
+          <div class="flip-face flip-back">
+            <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
+              <strong style="color:#38BDF8">🇹🇷 Milli Teknoloji</strong>
+              <button class="say-btn sm" data-audio="kart_milli" data-text="Milli teknoloji, sadece üretimi değil, fikri, yazılımı ve tüm tasarım hakları Türkiye'ye ait olan yüksek teknolojidir. Togg, KAAN ve Türksat 6A bunun en güzel örnekleridir!" aria-label="Dinle">🔊</button>
+            </div>
+            <p>Fikri, mühendisliği, yazılımı ve tüm hakları Türkiye'ye ait olan ileri teknolojidir: <strong>Togg, KAAN, Türksat 6A</strong> gibi!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-fi="2" tabindex="0" role="button">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <span class="ff-ic">🌉</span>
+            <h3>Gelenekten Geleceğe</h3>
+            <small>👆 Dokun ve çevir</small>
+          </div>
+          <div class="flip-face flip-back">
+            <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
+              <strong style="color:#FDE68A">🌉 Gelenekten Geleceğe</strong>
+              <button class="say-btn sm" data-audio="kart_gelenek" data-text="Anadolu'nun bin yıllık dokumacılık, tarım ve sanat birikimini modern bilim ve mühendislikle birleştirince ortaya dünyaya örnek başarılar çıkar!" aria-label="Dinle">🔊</button>
+            </div>
+            <p>Anadolu'nun köklü el sanatları ve bereketli üretim kültürünü modern bilimle birleştirip geleceği inşa ediyoruz!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge-arena" id="bridgeArena">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <strong class="fd" style="font-size:17px;color:var(--navy)">🌉 Gelenekten Geleceğe Köprü Kur (<span id="bridgeCount">0</span> / 5)</strong>
+        <span class="hud-pill" style="background:var(--navy);color:#FDE68A">Soldan bir kart seç → Sağdaki karşılığına dokun!</span>
+      </div>
+      <div class="bridge-cols" id="bridgeCols">
+        <svg id="bridge-svg" aria-hidden="true"></svg>
+        <div class="bridge-col" id="bridgeLeft"></div>
+        <div class="bridge-spacer"></div>
+        <div class="bridge-col" id="bridgeRight"></div>
+      </div>
+      <div class="fb-box" id="fbBridge"></div>
+    </div>
+  </section>
+
+  <!-- ==================== BÖLÜM 3: 3D TEKNOLOJİ HANGARI (THREE.JS) & GALERİ ==================== -->
+  <section class="view" id="v-tech3d">
+    <div class="guide-bar">
+      <span class="guide-badge">BÖLÜM 3 · 3D TEKNOLOJİ HANGARI</span>
+      <p>3D sahneyi parmağınla veya fareyle döndür! Aşağıdaki <strong>gerçek fotoğraflı</strong> yerli ve milli teknoloji kartlarına dokunarak en az <strong>5 teknolojiyi</strong> incele!</p>
+      <button class="say-btn" data-audio="b3_yonerge" data-text="Üçüncü bölüm! Üç boyutlu milli teknoloji hangarına hoş geldin! Üstteki üç boyutlu modeli fareyle çevirerek inceleyebilirsin. Aşağıdaki gerçek fotoğraflı yerli teknoloji kartlarına dokunup neden önemli olduklarını dinle!" aria-label="Yönergeyi dinle">🔊</button>
+    </div>
+
+    <div class="hangar-top">
+      <div class="three-card">
+        <canvas id="three-canvas" aria-label="3D Yerli ve Milli Teknoloji Modeli"></canvas>
+        <div class="three-hud-top">
+          <span class="three-pill" id="threeModelLabel">🚗 3D MODEL: TOGG T10X · KARADA</span>
+          <span class="three-pill" style="color:#FDE68A;border-color:rgba(245,158,11,.5)">✋ Sürükleyip 360° Çevir</span>
+        </div>
+        <div class="three-domain-tabs" id="threeTabs">
+          <button class="td-tab active" data-m="kara" type="button">🛣️ Karada</button>
+          <button class="td-tab" data-m="hava" type="button">✈️ Havada</button>
+          <button class="td-tab" data-m="deniz" type="button">⚓ Denizde</button>
+          <button class="td-tab" data-m="uzay" type="button">🛰️ Uzayda</button>
+        </div>
+      </div>
+
+      <div class="tech-spot" id="techSpot">
+        <div class="ts-photo">
+          <img id="tsImg" src="gorseller/togg.jpg" alt="Togg T10X" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="md-photo-fb"><span style="font-size:48px" id="tsEmoji">🚗</span><strong id="tsFbTitle">Togg T10X</strong></div>
+          <span class="ts-domain" id="tsDomain">🛣️ KARADA · OTOMOTİV</span>
+        </div>
+        <div class="ts-body">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+            <h3 id="tsTitle">Togg (T10X &amp; T10F)</h3>
+            <button class="say-btn sm" id="tsSpk" aria-label="Teknoloji bilgisini dinle">🔊</button>
+          </div>
+          <p id="tsDesc" style="font-size:14px;line-height:1.48;color:#334155;font-weight:700"></p>
+          <div class="ts-why" id="tsWhy"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px">
+      <div class="tech-filter-bar">
+        <div class="filter-chips" id="techFilters">
+          <button class="fchip active" data-f="all" type="button">✨ Tümü (14)</button>
+          <button class="fchip" data-f="kara" type="button">🛣️ Karada</button>
+          <button class="fchip" data-f="hava" type="button">✈️ Havada</button>
+          <button class="fchip" data-f="deniz" type="button">⚓ Denizde</button>
+          <button class="fchip" data-f="uzay" type="button">🛰️ Uzayda</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="hud-pill" style="background:var(--navy);color:#5EEAD4">🔍 İncelenen: <span id="techSeenCount">1</span> / 14</span>
+          <button class="btn btn-turq btn-sm" id="toDomainGameBtn" type="button">🎮 Görev Oyununa Geç ▶</button>
+        </div>
+      </div>
+      <div class="tech-grid" id="techGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== BÖLÜM 4: KARADA, HAVADA, DENİZDE, UZAYDA OYUNU ==================== -->
+  <section class="view" id="v-domain">
+    <div class="guide-bar">
+      <span class="guide-badge">BÖLÜM 4 · GÖREV KONTROL</span>
+      <p>Ekranda görünen yerli ve milli teknolojimiz <strong>nerede görev yapar?</strong> Doğru alana dokun (veya fotoğrafı sürükle) ve neden önemli olduğunu öğren!</p>
+      <button class="say-btn" data-audio="b4_yonerge" data-text="Dördüncü bölüm! Görev kontrol merkezindesin. Karşına gelen yerli ve milli aracın fotoğrafına bak. Bu araç karada mı, havada mı, denizde mi yoksa uzayda mı görev yapar? Doğru alana dokun veya fotoğrafı sürükle!" aria-label="Yönergeyi dinle">🔊</button>
+    </div>
+
+    <div class="domain-game-shell">
+      <div class="dg-top">
+        <span class="three-pill" id="dgRoundBadge">🎯 GÖREV 1 / 10</span>
+        <div class="dg-dots" id="dgDots"></div>
+      </div>
+
+      <div class="dg-main">
+        <div class="dg-scanner" id="dgCard" draggable="true">
+          <div class="dg-photo-frame">
+            <div class="dg-scan-line"></div>
+            <img id="dgImg" src="gorseller/togg.jpg" alt="Yerli Teknoloji" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="md-photo-fb"><span style="font-size:52px" id="dgEmoji">🚗</span><strong id="dgFbName">Togg</strong></div>
+          </div>
+          <div class="dg-title-row">
+            <h3 id="dgName">Togg (T10X)</h3>
+            <button class="say-btn sm" id="dgSpk" aria-label="Soruyu dinle">🔊</button>
+          </div>
+          <p id="dgHint" style="font-size:14px;color:#BAE6FD;font-weight:700;margin-top:6px">Bu yerli ve milli teknolojimiz nerede görev yapar?</p>
+        </div>
+
+        <div class="dg-zones" id="dgZones">
+          <button class="domain-zone" data-d="kara" type="button">
+            <span class="dz-ic">🛣️</span>
+            <strong>KARADA</strong>
+            <small>Yollar, raylar ve toprak</small>
+          </button>
+          <button class="domain-zone" data-d="hava" type="button">
+            <span class="dz-ic">✈️</span>
+            <strong>HAVADA</strong>
+            <small>Gökyüzü ve bulutlar</small>
+          </button>
+          <button class="domain-zone" data-d="deniz" type="button">
+            <span class="dz-ic">⚓</span>
+            <strong>DENİZDE</strong>
+            <small>Mavi vatan ve denizler</small>
+          </button>
+          <button class="domain-zone" data-d="uzay" type="button">
+            <span class="dz-ic">🛰️</span>
+            <strong>UZAYDA</strong>
+            <small>Yörünge ve yıldızlar</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="dg-fact-reveal" id="dgFactReveal">
+        <div style="display:flex;align-items:flex-start;gap:12px;flex:1;min-width:240px">
+          <button class="say-btn sm" id="dgFactSpk" aria-label="Önemini dinle">🔊</button>
+          <div>
+            <strong class="fd" id="dgFactHead" style="font-size:15.5px;color:#0F766E;display:block">✅ Harika! Karada görev yapar!</strong>
+            <p id="dgFactBody" style="font-size:14.2px;font-weight:800;line-height:1.45;margin-top:3px"></p>
+          </div>
+        </div>
+        <button class="btn btn-navy btn-sm" id="dgNextBtn" type="button">Sıradaki Görev ▶</button>
+      </div>
+      <div class="fb-box" id="fbDomain"></div>
+    </div>
+  </section>
+
+  <!-- ==================== BÖLÜM 5: DİJİTAL SERGİ BOYAMA ATÖLYESİ ==================== -->
+  <section class="view" id="v-paint">
+    <div class="guide-bar">
+      <span class="guide-badge">BÖLÜM 5 · DİJİTAL SERGİ ATÖLYESİ</span>
+      <p>Gerçek fotoğraflardan ilham alarak bir çizim seç! <strong>Renk seçip alanlara dokun</strong> veya fırçayla kendi detaylarını ekle; eserini <strong>Dijital Sergi</strong> için kaydet!</p>
+      <button class="say-btn" data-audio="b5_yonerge" data-text="Beşinci bölüm! Dijital sergi boyama atölyesine hoş geldin! Soldan Togg, KAAN, İznik Çinisi veya Anadolu Bereket Sepeti çizimlerinden birini seç. Renk seçip parçalara dokunarak boya, istersen fırça ile kendi yıldızlarını çiz! Bitince eserini indirip sertifikana ekleyebilirsin." aria-label="Yönergeyi dinle">🔊</button>
+    </div>
+
+    <div class="paint-layout">
+      <aside class="paint-sidebar">
+        <div>
+          <strong class="fd" style="font-size:13px;color:var(--muted);display:block;margin-bottom:7px">1. ÇİZİM SEÇ:</strong>
+          <div class="tpl-grid" id="tplGrid">
+            <button class="tpl-btn active" data-tpl="togg" type="button"><span>🚗</span>Togg T10X</button>
+            <button class="tpl-btn" data-tpl="kaan" type="button"><span>✈️</span>KAAN Uçağı</button>
+            <button class="tpl-btn" data-tpl="cini" type="button"><span>🏺</span>İznik Çinisi</button>
+            <button class="tpl-btn" data-tpl="bereket" type="button"><span>🌰</span>Bereket Sepeti</button>
+          </div>
+        </div>
+
+        <div class="ref-thumb-card">
+          <img id="refPhotoImg" src="gorseller/togg.jpg" alt="Gerçek Fotoğraf Referansı">
+          <div class="ref-thumb-cap">
+            <span id="refPhotoTitle">📷 Gerçek Fotoğraf: Togg T10X</span>
+          </div>
+        </div>
+
+        <div>
+          <strong class="fd" style="font-size:13px;color:var(--muted);display:block;margin-bottom:7px">2. ARAÇ SEÇ:</strong>
+          <div class="tool-row">
+            <button class="tool-btn active" id="toolFill" type="button">🪣 Bölge Boya</button>
+            <button class="tool-btn" id="toolBrush" type="button">🖌️ Fırça</button>
+          </div>
+          <div id="brushSizeWrap" style="display:none;margin-top:8px;align-items:center;gap:8px;font-size:12.5px;font-weight:800">
+            <span>Kalınlık:</span>
+            <input type="range" id="brushSize" min="3" max="22" value="7" style="flex:1;accent-color:var(--turq)">
+          </div>
+        </div>
+
+        <div>
+          <strong class="fd" style="font-size:13px;color:var(--muted);display:block;margin-bottom:7px">3. RENK PALETİ:</strong>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="tool-row">
+          <button class="btn btn-white btn-sm" id="btnUndo" type="button">↩️ Geri Al</button>
+          <button class="btn btn-white btn-sm" id="btnClearArt" type="button">🗑️ Temizle</button>
+        </div>
+      </aside>
+
+      <div class="paint-canvas-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <strong class="fd" id="artCanvasTitle" style="font-size:17px;color:var(--navy)">🎨 Togg T10X — Yerli Akıllı Otomobil</strong>
+          <span class="hud-pill" style="background:var(--sky-soft);color:#0369A1;border-color:#7DD3FC" id="paintModeHint">🪣 Boyamak istediğin alana dokun!</span>
+        </div>
+
+        <div class="art-stage" id="artStage">
+          <svg id="paint-svg" width="800" height="500" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"></svg>
+          <canvas id="brush-canvas" class="pass-through" width="800" height="500"></canvas>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <button class="btn btn-sky btn-sm" id="btnDownloadArt" type="button">💾 Dijital Sergi Eserimi İndir (PNG)</button>
+          <button class="btn btn-turq" id="btnFinishExhibition" type="button">🏅 Eserimi Sergiye Ekle &amp; Sertifikamı Al ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FİNAL: DİJİTAL SERGİ SERTİFİKASI ==================== -->
+  <section class="view" id="v-final">
+    <div class="cert-shell">
+      <div class="cert-frame" id="certNode">
+        <div class="cert-ribbon">
+          <div style="background:#0F172A"></div>
+          <div style="background:#0284C7"></div>
+          <div style="background:#0D9488"></div>
+          <div style="background:#4F46E5"></div>
+          <div style="background:#F59E0B"></div>
+        </div>
+        <div class="cert-inner">
+          <div class="cert-left">
+            <span class="cert-kicker">🇹🇷 ÜLKEM YANIMDA · DİJİTAL SERGİ BELGESİ</span>
+            <h1>Üreten Türkiye:<br>Gelenekten Geleceğe</h1>
+            <p style="font-size:14.5px;color:var(--muted);font-weight:800">Bu başarı ve sergi belgesi, sevgili kâşifimiz</p>
+            <div class="cert-student" id="certStudentName">Kâşif Öğrenci</div>
+            <p style="font-size:14.5px;line-height:1.55;color:#334155;font-weight:700">
+              Tutum, Yatırım ve Türk Malları Haftası kapsamında ülkemizin 7 bölgesindeki dünya lideri değerlerini, kültürel mirasını ve karada, havada, denizde, uzaydaki yerli ve milli teknolojilerini başarıyla keşfettiği ve dijital sergiye özgün eseriyle katıldığı için verilmiştir.
+            </p>
+            <div class="cert-badges">
+              <span class="cbadge">🗺️ Harita Kâşifi</span>
+              <span class="cbadge">🌉 Miras Köprüsü</span>
+              <span class="cbadge">🚀 3D Mühendis</span>
+              <span class="cbadge">🛰️ Görev Lideri</span>
+              <span class="cbadge">🎨 Sergi Sanatçısı</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <span class="hud-pill" style="background:var(--navy);color:#FDE68A">⭐ <span id="certScore">0</span> Puan</span>
+              <span class="hud-pill" style="background:var(--navy);color:#7DD3FC">⏱️ <span id="certTime">00:00</span></span>
+              <button class="say-btn sm" id="certSpk" data-audio="final_tebrik" data-text="Tebrikler sevgili kâşif! Üreten Türkiye: Gelenekten Geleceğe yolculuğunu harika bir şekilde tamamladın. Ülkemizin hem köklü mirasını hem de parlak geleceğini dünyaya gururla tanıtan bir Ülkem Yanımda elçisisin!" aria-label="Tebrik mesajını dinle">🔊</button>
+            </div>
+          </div>
+
+          <div class="cert-art-box">
+            <img id="certArtPreview" src="" alt="Öğrencinin Dijital Sergi Eseri">
+            <strong class="fd" style="font-size:13.5px;color:var(--navy);display:block">🖼️ Dijital Sergi Eserim</strong>
+            <small id="certArtTitle" style="font-size:12px;color:var(--muted);font-weight:800">Togg T10X</small>
+          </div>
+        </div>
+        <div class="cert-footer">
+          <span>📅 <span id="certDate"></span></span>
+          <span>TÜRKÇE VE TÜRK KÜLTÜRÜ DERSİ · TUTUM, YATIRIM VE TÜRK MALLARI HAFTASI</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-turq" id="btnDownloadCert" type="button">⬇ Sertifikayı İndir (JPG)</button>
+        <button class="btn btn-sky" id="btnBackToPaint" type="button">🎨 Yeni Eser Boya</button>
+        <button class="btn btn-white" id="btnReplayAll" type="button">🔄 Baştan Oyna</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- YÜZEN ALT GÖREV ÇUBUĞU -->
+<nav class="stage-dock" aria-label="Bölüm Gezinme Çubuğu">
+  <button class="dock-step active" data-v="v-intro" type="button">🏠 <span class="dt">Giriş</span></button>
+  <button class="dock-step" data-v="v-map" type="button">🗺️ <span class="dt">1. Harita</span></button>
+  <button class="dock-step" data-v="v-bridge" type="button">🌉 <span class="dt">2. Köprü</span></button>
+  <button class="dock-step" data-v="v-tech3d" type="button">🚀 <span class="dt">3. 3D Hangar</span></button>
+  <button class="dock-step" data-v="v-domain" type="button">🛰️ <span class="dt">4. Görev</span></button>
+  <button class="dock-step" data-v="v-paint" type="button">🎨 <span class="dt">5. Boyama</span></button>
+  <span class="dock-sep"></span>
+  <button class="dock-step" data-v="v-final" type="button">🏅 <span class="dt">Sergi</span></button>
+</nav>
+
+<script>
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const shuffle = arr => {
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+/* =========================================================
+   1. OYUN DURUMU, HUD & KONFETİ (MEB UYUMLU RENKLER)
+   ========================================================= */
+const S = {
+  name: 'Kâşif Öğrenci',
+  score: 0,
+  t0: 0,
+  muted: false,
+  badges: { map:false, bridge:false, tech:false, domain:false, paint:false },
+  artDataUrl: '',
+  artTitle: 'Togg T10X — Yerli Akıllı Otomobil'
+};
+
+function fmtTime(ms){
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(sec / 60)).padStart(2,'0') + ':' + String(sec % 60).padStart(2,'0');
+}
+setInterval(() => {
+  if(S.t0) $('clockVal').textContent = fmtTime(Date.now() - S.t0);
+}, 500);
+
+function addScore(pts, anchorEl){
+  S.score += pts;
+  $('scoreVal').textContent = S.score;
+  const pill = $('hudScore');
+  pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+  if(anchorEl){
+    const r = anchorEl.getBoundingClientRect();
+    const d = document.createElement('div');
+    d.className = 'float-pts';
+    d.textContent = '+' + pts;
+    d.style.left = (r.left + r.width/2) + 'px';
+    d.style.top = (r.top + r.height/2) + 'px';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1000);
+  }
+}
+
+function earnBadge(key, dockViewId){
+  if(!S.badges[key]){
+    S.badges[key] = true;
+    const count = Object.values(S.badges).filter(Boolean).length;
+    $('badgeVal').textContent = count;
+  }
+  if(dockViewId){
+    const btn = document.querySelector(`.dock-step[data-v="${dockViewId}"]`);
+    if(btn) btn.classList.add('done');
+  }
+}
+
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* Konfeti — Turkuaz, Gök Mavisi, İndigo, Altın ve Beyaz (Asla yeşil-kırmızı-sarı birlikte değil!) */
+const cfCanvas = $('confetti-canvas'), cfCtx = cfCanvas.getContext('2d');
+let cfParts = [], cfRaf = 0;
+function confetti(n = 85){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cfCanvas.width = innerWidth; cfCanvas.height = innerHeight;
+  const cols = ['#0D9488','#14B8A6','#0284C7','#38BDF8','#4F46E5','#F59E0B','#FFFFFF'];
+  for(let i = 0; i < n; i++){
+    cfParts.push({
+      x: innerWidth * (0.25 + Math.random() * 0.5),
+      y: innerHeight * 0.45,
+      vx: (Math.random() - 0.5) * 16,
+      vy: -Math.random() * 14 - 4,
+      s: 6 + Math.random() * 7,
+      c: cols[i % cols.length],
+      r: Math.random() * 6,
+      vr: (Math.random() - 0.5) * 0.35,
+      life: 0
+    });
+  }
+  if(!cfRaf) cfLoop();
+}
+function cfLoop(){
+  cfCtx.clearRect(0, 0, cfCanvas.width, cfCanvas.height);
+  cfParts.forEach(p => {
+    p.vy += 0.36; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.r += p.vr; p.life++;
+    cfCtx.save(); cfCtx.translate(p.x, p.y); cfCtx.rotate(p.r);
+    cfCtx.fillStyle = p.c; cfCtx.fillRect(-p.s/2, -p.s/3, p.s, p.s * 0.65);
+    cfCtx.restore();
+  });
+  cfParts = cfParts.filter(p => p.y < cfCanvas.height + 30 && p.life < 210);
+  if(cfParts.length) cfRaf = requestAnimationFrame(cfLoop);
+  else { cfRaf = 0; cfCtx.clearRect(0, 0, cfCanvas.width, cfCanvas.height); }
+}
+
+/* =========================================================
+   2. HİBRİT SES MOTORU (GERÇEK MP3 ÖNCELİKLİ -> AI TTS YEDEK)
+   ========================================================= */
+let audioCtx = null, curAudio = null, activeSpkBtn = null, trVoice = null;
+
+function loadTrVoice(){
+  try{
+    const list = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    trVoice = list.find(v => /^tr/i.test(v.lang)) || null;
+  }catch(e){}
+}
+if('speechSynthesis' in window){ loadTrVoice(); speechSynthesis.onvoiceschanged = loadTrVoice; }
+
+function getAC(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+  }catch(e){}
+  return audioCtx;
+}
+function beep(freq, delay, dur, type='sine', vol=0.12){
+  if(S.muted) return;
+  const ctx = getAC(); if(!ctx) return;
+  try{
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    o.connect(g); g.connect(ctx.destination);
+    const t = ctx.currentTime + delay;
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.start(t); o.stop(t + dur + 0.04);
+  }catch(e){}
+}
+const sfx = {
+  click(){ beep(680, 0, .06, 'sine', .1); beep(940, .03, .06, 'sine', .07); },
+  pop(){ beep(520, 0, .08, 'triangle', .11); beep(780, .04, .09, 'sine', .09); },
+  flip(){ beep(340, 0, .09, 'triangle', .09); beep(620, .05, .11, 'sine', .09); },
+  ok(){ [523, 659, 784, 1046].forEach((f,i) => beep(f, i*.07, .22, 'triangle', .13)); },
+  err(){ beep(250, 0, .14, 'triangle', .11); beep(190, .1, .2, 'triangle', .09); },
+  paint(){ beep(740 + Math.random()*260, 0, .07, 'sine', .08); },
+  fanfare(){ [523, 659, 784, 1046, 1318, 1568].forEach((f,i) => beep(f, i*.08, .36, 'triangle', .14)); }
+};
+
+function stopVoice(){
+  if(curAudio){ try{ curAudio.pause(); curAudio.currentTime = 0; }catch(e){} curAudio = null; }
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  if(activeSpkBtn){ activeSpkBtn.classList.remove('speaking'); activeSpkBtn = null; }
+}
+function speakAI(text, btn){
+  if(S.muted || !text) return;
+  try{
+    if('speechSynthesis' in window){
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'tr-TR';
+      if(trVoice) u.voice = trVoice;
+      u.rate = 0.90; u.pitch = 1.04;
+      u.onend = u.onerror = () => { if(btn) btn.classList.remove('speaking'); if(activeSpkBtn === btn) activeSpkBtn = null; };
+      if(btn){ btn.classList.add('speaking'); activeSpkBtn = btn; }
+      speechSynthesis.speak(u);
+    }
+  }catch(e){ if(btn) btn.classList.remove('speaking'); }
+}
+
+/**
+ * Önce sesler/<key>.mp3 dosyasını dener.
+ * Eğer gerçek MP3 dosyası varsa onu çalar ve AI seslendirme ASLA devreye girmez.
+ * MP3 bulunamazsa otomatik olarak Türkçe AI seslendirme (Web Speech API) çalışır.
+ */
+function playVoice(key, text, btn = null){
+  stopVoice();
+  if(S.muted) return;
+  getAC();
+  if(!key){ speakAI(text, btn); return; }
+  try{
+    const a = new Audio(`sesler/${key}.mp3`);
+    curAudio = a;
+    if(btn){ btn.classList.add('speaking'); activeSpkBtn = btn; }
+    let fellBack = false;
+    const fallbackToAI = () => {
+      if(fellBack || curAudio !== a) return;
+      fellBack = true; curAudio = null;
+      speakAI(text, btn);
+    };
+    a.addEventListener('error', fallbackToAI, { once: true });
+    a.addEventListener('ended', () => {
+      if(btn) btn.classList.remove('speaking');
+      if(activeSpkBtn === btn) activeSpkBtn = null;
+      if(curAudio === a) curAudio = null;
+    }, { once: true });
+    const p = a.play();
+    if(p && p.catch) p.catch(fallbackToAI);
+  }catch(e){
+    speakAI(text, btn);
+  }
+}
+
+document.addEventListener('click', e => {
+  const sp = e.target.closest('.say-btn');
+  if(!sp) return;
+  e.stopPropagation();
+  playVoice(sp.dataset.audio || '', sp.dataset.text || '', sp);
+});
+
+$('btnMute').addEventListener('click', () => {
+  S.muted = !S.muted;
+  if(S.muted) stopVoice();
+  $('btnMute').classList.toggle('muted', S.muted);
+  $('btnMute').textContent = S.muted ? '🔇' : '🔊';
+  toast(S.muted ? 'Ses kapatıldı' : 'Ses açıldı');
+});
+
+$('btnFull').addEventListener('click', () => {
+  sfx.click();
+  try{
+    if(!document.fullscreenElement){
+      document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    }else{
+      document.exitFullscreen && document.exitFullscreen();
+    }
+  }catch(e){ toast('Tarayıcı tam ekranı desteklemiyor.'); }
+});
+
+/* =========================================================
+   3. EKRAN GEÇİŞLERİ & GİRİŞ FORMU
+   ========================================================= */
+let currentView = 'v-intro';
+function goView(id){
+  stopVoice();
+  currentView = id;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+  document.querySelectorAll('.dock-step').forEach(b => b.classList.toggle('active', b.dataset.v === id));
+  window.scrollTo({ top:0, behavior:'smooth' });
+
+  if(id === 'v-map') initMapStage();
+  if(id === 'v-bridge') initBridgeStage();
+  if(id === 'v-tech3d'){ initTechStage(); setTimeout(initThreeHangar, 60); }
+  if(id === 'v-domain') initDomainStage();
+  if(id === 'v-paint') initPaintStage();
+  if(id === 'v-final') initFinalStage();
+}
+
+document.querySelectorAll('.dock-step').forEach(b => b.addEventListener('click', () => {
+  sfx.click();
+  if(!S.t0 && b.dataset.v !== 'v-intro') S.t0 = Date.now();
+  goView(b.dataset.v);
+}));
+
+$('startForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const raw = $('studentName').value.trim().replace(/\s+/g, ' ');
+  if(raw.length < 2){
+    $('nameErr').textContent = 'Lütfen adını yaz (en az 2 harf)!';
+    sfx.err();
+    return;
+  }
+  $('nameErr').textContent = '';
+  S.name = raw.split(' ').map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1)).join(' ');
+  if(!S.t0) S.t0 = Date.now();
+  sfx.ok();
+  confetti(45);
+  goView('v-map');
+});
+
+/* =========================================================
+   4. BÖLÜM 1 — İNTERAKTİF TÜRKİYE HARİTASI & 7 BÖLGE DEĞERLERİ
+   ========================================================= */
+const REGIONS_META = {
+  karadeniz:   { name:'Karadeniz Bölgesi', color:'#0D9488' },
+  marmara:     { name:'Marmara Bölgesi', color:'#2563EB' },
+  ege:         { name:'Ege Bölgesi', color:'#0284C7' },
+  akdeniz:     { name:'Akdeniz Bölgesi', color:'#EA580C' },
+  ic_anadolu:  { name:'İç Anadolu Bölgesi', color:'#D97706' },
+  dogu_anadolu:{ name:'Doğu Anadolu Bölgesi', color:'#4F46E5' },
+  guneydogu:   { name:'Güneydoğu Anadolu', color:'#9333EA' }
+};
+
+const MAP_ITEMS = [
+  {
+    id:'findik', reg:'karadeniz', city:'Ordu & Giresun', x:633, y:114, icon:'🌰',
+    title:'Karadeniz Fındığı', img:'gorseller/findik.jpg', audio:'harita_findik',
+    rank:'🥇 Dünya 1.si', statName:'Dünya Üretim ve İç Fındık İhracatı', statVal:'1. Sırada (Zirve!)', bar:96,
+    desc:'Türkiye, fındık üretimi ve iç fındık ihracatında açık ara DÜNYA BİRİNCİSİDİR! Karadeniz’in yemyeşil yamaçlarında yetişen fındığımız dünyanın dört bir yanındaki çikolata ve tatlılara lezzet katar.'
+  },
+  {
+    id:'cay', reg:'karadeniz', city:'Rize', x:752, y:108, icon:'🍵',
+    title:'Rize Çayı', img:'gorseller/cay.jpg', audio:'harita_cay',
+    rank:'🏆 Milli Değer', statName:'Anadolu Misafirperverliğinin Simgesi', statVal:'Yerli Üretim', bar:88,
+    desc:'Rize’nin bol yağışlı ve sisli dağlarında yetişen Türk çayı, sofralarımızın ve dost sohbetlerimizin vazgeçilmezidir. Doğal olarak kar altında dinlendiği için tertemiz yetişir!'
+  },
+  {
+    id:'dogalgaz', reg:'karadeniz', city:'Zonguldak (Filyos)', x:325, y:85, icon:'🔥',
+    title:'Karadeniz Doğalgazı', img:'gorseller/sondaj_gemisi.jpg', audio:'harita_dogalgaz',
+    rank:'⚡ Yerli Enerji', statName:'Sakarya Gaz Sahası · Milli Sondaj', statVal:'4 Sondaj Gemisi', bar:85,
+    desc:'Fatih, Yavuz, Kanuni ve Abdülhamid Han adlı milli sondaj gemilerimiz Karadeniz’in derinliklerinde doğalgaz keşfetti ve Filyos’tan karaya ulaştırdı!'
+  },
+  {
+    id:'bor', reg:'marmara', city:'Balıkesir & Bursa', x:152, y:186, icon:'💎',
+    title:'Bor Madeni & Bor Karbür', img:'gorseller/bor.jpg', audio:'harita_bor',
+    rank:'🥇 Dünya 1.si', statName:'Küresel Bor Rezervi Payı', statVal:'~%73 (Dünya Lideri!)', bar:98,
+    desc:'Türkiye, dünyadaki doğal bor rezervlerinin yaklaşık %73’üne sahip olarak üretim ve ihracatta DÜNYA 1.SİDİR! Bandırma Bor Karbür Tesisimizde bor, savunma sanayii için zırha dönüşüyor!'
+  },
+  {
+    id:'cini', reg:'marmara', city:'İznik (Bursa)', x:218, y:152, icon:'🏺',
+    title:'İznik Çinisi & Ebru', img:'gorseller/cini.jpg', audio:'harita_cini',
+    rank:'🏛️ Kültürel Miras', statName:'Yüzyıllık Türk El Sanatı', statVal:'UNESCO Mirası', bar:90,
+    desc:'Turkuaz ve lacivert lalelerle süslenen İznik çinileri, Osmanlı’dan günümüze camilerimizi ve saraylarımızı süsleyen eşsiz bir Türk sanat mirasıdır.'
+  },
+  {
+    id:'incir', reg:'ege', city:'Aydın', x:134, y:294, icon:'🍈',
+    title:'Aydın Kuru İnciri', img:'gorseller/incir.jpg', audio:'harita_incir',
+    rank:'🥇 Dünya 1.si', statName:'Taze ve Kuru İncir Üretim & İhracatı', statVal:'1. Sırada (Zirve!)', bar:96,
+    desc:'Aydın’ın güneşi ve bereketli rüzgârıyla olgunlaşan kuru incirde Türkiye hem üretimde hem de dünya ihracatında DÜNYA BİRİNCİSİDİR!'
+  },
+  {
+    id:'uzum', reg:'ege', city:'Manisa & İzmir', x:104, y:248, icon:'🍇',
+    title:'Çekirdeksiz Kuru Üzüm', img:'gorseller/uzum.jpg', audio:'harita_uzum',
+    rank:'🥇 Dünya 1.si', statName:'Çekirdeksiz Kuru Üzüm İhracatı', statVal:'1. Sırada (Zirve!)', bar:95,
+    desc:'Ege’nin altın sarısı sultani çekirdeksiz kuru üzümü, enerji deposu bir süper besindir. Türkiye çekirdeksiz kuru üzüm ihracatında DÜNYA 1.SİDİR!'
+  },
+  {
+    id:'mermer', reg:'ege', city:'Afyon & Denizli', x:262, y:242, icon:'🪨',
+    title:'Türk Mermeri, Feldspat & Haşhaş', img:'gorseller/mermer.jpg', audio:'harita_mermer',
+    rank:'🥇🥈 Dünya Zirvesi', statName:'Haşhaş 1. · Feldspat 1–2. · Mermer İlk 3', statVal:'Küresel Tedarikçi', bar:90,
+    desc:'Afyonkarahisar ve Ege toprakları haşhaş tohumunda DÜNYA 1.Sİ, feldspat ve işlenmiş mermer-traverten ihracatında dünyanın en büyük ilk 2–3 tedarikçisi arasındadır!'
+  },
+  {
+    id:'bal', reg:'akdeniz', city:'Muğla & Antalya', x:275, y:348, icon:'🍯',
+    title:'Anadolu Balı & Ayva', img:'gorseller/bal.jpg', audio:'harita_bal',
+    rank:'🥈 Dünya 2.si', statName:'Küresel Bal Üretimi Sıralaması', statVal:'2. Sırada!', bar:88,
+    desc:'Çam ve çiçek zengini ormanlarımız sayesinde Türkiye bal üretiminde Çin’in ardından DÜNYA 2.SİDİR! Ayrıca ayva ve salatalık üretiminde de zirvede yer alırız.'
+  },
+  {
+    id:'keciboynuzu', reg:'akdeniz', city:'Mersin', x:463, y:352, icon:'🌿',
+    title:'Keçiboynuzu (Harnup)', img:'gorseller/keciboynuzu.jpg', audio:'harita_keciboynuzu',
+    rank:'🥇 Dünya 1.si', statName:'Keçiboynuzu Üretimi', statVal:'1. Sırada (Zirve!)', bar:94,
+    desc:'Akdeniz’in şifa kaynağı keçiboynuzu üretiminde Türkiye DÜNYA BİRİNCİSİDİR! Doğal pekmezi ve besleyici özü çocuklara güç verir.'
+  },
+  {
+    id:'bugday', reg:'ic_anadolu', city:'Konya & Ankara', x:360, y:286, icon:'🌾',
+    title:'Buğday Unu, Bulgur & Makarna', img:'gorseller/bugday.jpg', audio:'harita_bugday',
+    rank:'🥇🥈 Dünya Lideri', statName:'Un & Bulgur 1. · Makarna 2.', statVal:'Anadolu Tahıl Ambarı', bar:95,
+    desc:'İç Anadolu Türkiye’nin tahıl ambarıdır! Ülkemiz buğday unu ve bulgur ihracatında DÜNYA 1.Sİ, makarna ihracatında ise İtalya’nın ardından DÜNYA 2.SİDİR!'
+  },
+  {
+    id:'kiraz', reg:'ic_anadolu', city:'Akşehir · Isparta', x:378, y:175, icon:'🍒',
+    title:'Kiraz & Vişne', img:'gorseller/kiraz.jpg', audio:'harita_kiraz',
+    rank:'🥇🥈 Dünya Zirvesi', statName:'Kiraz 1. · Vişne 2. Sırada', statVal:'Dünya Lideri!', bar:94,
+    desc:'Türkiye, kiraz üretiminde DÜNYA BİRİNCİSİ, vişne üretiminde ise DÜNYA İKİNCİSİDİR! Bereketli bahçelerimizden toplanan kirazlar pek çok ülkeye ulaşır.'
+  },
+  {
+    id:'kayisi', reg:'dogu_anadolu', city:'Malatya', x:645, y:260, icon:'🍑',
+    title:'Malatya Kayısısı', img:'gorseller/kayisi.jpg', audio:'harita_kayisi',
+    rank:'🥇 Dünya 1.si', statName:'Kayısı Üretimi ve Kuru Kayısı İhracatı', statVal:'1. Sırada (Zirve!)', bar:97,
+    desc:'Doğu Anadolu’nun güneşli incisi Malatya kayısısı ile Türkiye hem kayısı üretiminde hem de kuru kayısı ihracatında açık ara DÜNYA BİRİNCİSİDİR!'
+  },
+  {
+    id:'hali_fistik', reg:'guneydogu', city:'Gaziantep & Şanlıurfa', x:602, y:338, icon:'🧵',
+    title:'Dokuma Halı & Antep Fıstığı', img:'gorseller/hali.jpg', audio:'harita_hali',
+    rank:'🥇🥈 Dünya Zirvesi', statName:'Halı: Çin’in 6 Katı! · Fıstık %27,7', statVal:'Halıda 1. · Fıstıkta 2.', bar:97,
+    desc:'Gaziantep başta olmak üzere Türkiye, sentetik elyaflı dokuma halı ihracatında en yakın rakibi Çin’in 6 KATINDAN fazlasıyla DÜNYA 1.SİDİR! Antep fıstığında da dünya üretiminin %27,7’sini karşılar!'
+  }
+];
+
+const MAP_MISSIONS = [
+  { target:'incir', text:'Kuru incir üretimi ve ihracatında DÜNYA 1.Sİ olan şehrimiz Aydın’ı haritada bul ve tıkla!', audio:'gorev_m1' },
+  { target:'findik', text:'Fındık üretiminde ve iç fındık ihracatında DÜNYA 1.Sİ olan Karadeniz pinine (Ordu & Giresun) tıkla!', audio:'gorev_m2' },
+  { target:'bor', text:'Dünya rezervlerinin yaklaşık %73’üne sahip olduğumuz BOR madenini (Marmara / Balıkesir) haritada bul!', audio:'gorev_m3' },
+  { target:'kayisi', text:'Kuru kayısı ihracatında DÜNYA 1.Sİ olan Malatya’yı Doğu Anadolu’da bul ve tıkla!', audio:'gorev_m4' },
+  { target:'hali_fistik', text:'Dokuma halı ihracatında Çin’in 6 katı satışla DÜNYA 1.Sİ olan Gaziantep’i haritada bul!', audio:'gorev_m5' }
+];
+
+let mapInited = false, mapMissionIdx = 0, mapExplored = new Set();
+
+function initMapStage(){
+  if(mapInited) return;
+  mapInited = true;
+
+  // Bölge hızlı seçim butonları
+  $('regionPills').innerHTML = Object.entries(REGIONS_META).map(([k, r]) =>
+    `<button class="reg-btn" data-reg="${k}" style="background:${r.color}" type="button">${r.name}</button>`
+  ).join('');
+  $('regionPills').querySelectorAll('.reg-btn').forEach(b => b.addEventListener('click', () => {
+    sfx.click();
+    selectRegion(b.dataset.reg);
+  }));
+
+  // SVG Bölge tıklamaları
+  document.querySelectorAll('.reg-poly').forEach(p => p.addEventListener('click', () => {
+    sfx.click();
+    selectRegion(p.dataset.reg);
+  }));
+
+  // Parlayan 14 Şehir/Değer Pini
+  const pinsLayer = $('pins-layer');
+  pinsLayer.innerHTML = MAP_ITEMS.map(item => `
+    <g class="map-pin" data-id="${item.id}" transform="translate(${item.x},${item.y})" role="button" tabindex="0" aria-label="${item.city} - ${item.title}">
+      <circle class="pin-ring" r="15" cx="0" cy="0"/>
+      <circle class="pin-core" id="pcore-${item.id}" r="15" cx="0" cy="0"/>
+      <text class="pin-icon" x="0" y="0.5">${item.icon}</text>
+      <text class="pin-city" x="0" y="26">${item.city.split(' ')[0]}</text>
+    </g>
+  `).join('');
+
+  pinsLayer.querySelectorAll('.map-pin').forEach(g => {
+    const activate = () => openMapItem(g.dataset.id, g);
+    g.addEventListener('click', e => { e.stopPropagation(); activate(); });
+    g.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); activate(); }});
+  });
+
+  showMapMission();
+  renderMapDetail(MAP_ITEMS[0], false);
+}
+
+function selectRegion(regKey){
+  document.querySelectorAll('.reg-poly').forEach(p => p.classList.toggle('selected', p.dataset.reg === regKey));
+  const items = MAP_ITEMS.filter(x => x.reg === regKey);
+  if(items.length){
+    // Eğer mevcut harita görevi bu bölgedeyse doğrudan o pini aç!
+    const curM = MAP_MISSIONS[mapMissionIdx];
+    const matchInReg = curM && items.find(i => i.id === curM.target);
+    openMapItem((matchInReg || items[0]).id, null);
+  }
+}
+
+function showMapMission(){
+  if(mapMissionIdx >= MAP_MISSIONS.length){
+    $('mapMissionNum').textContent = '✅ TÜM GÖREVLER TAMAM!';
+    $('mapMissionText').textContent = 'Harika kâşif! 5 harita görevini başarıyla tamamladın. Dilersen diğer şehirleri inceleyebilir veya 2. bölüme geçebilirsin!';
+    const spk = $('mapMissionSpk');
+    spk.dataset.audio = 'b1_tamam';
+    spk.dataset.text = 'Harika kâşif! Beş harita görevini de başarıyla tamamladın. Şimdi ikinci bölüme geçebilirsin!';
+    return;
+  }
+  const m = MAP_MISSIONS[mapMissionIdx];
+  $('mapMissionNum').textContent = `GÖREV ${mapMissionIdx + 1} / ${MAP_MISSIONS.length}`;
+  $('mapMissionText').textContent = m.text;
+  const spk = $('mapMissionSpk');
+  spk.dataset.audio = m.audio;
+  spk.dataset.text = m.text;
+}
+
+function openMapItem(id, anchorEl){
+  const item = MAP_ITEMS.find(x => x.id === id);
+  if(!item) return;
+  sfx.pop();
+
+  if(!mapExplored.has(id)){
+    mapExplored.add(id);
+    $('mapExploredCount').textContent = mapExplored.size;
+    const core = $('pcore-' + id);
+    if(core) core.classList.add('visited');
+    addScore(10, anchorEl || $('mapDetail'));
+  }
+
+  document.querySelectorAll('.reg-poly').forEach(p => p.classList.toggle('selected', p.dataset.reg === item.reg));
+  renderMapDetail(item, true);
+
+  // Harita Kâşifi Görev kontrolü
+  if(mapMissionIdx < MAP_MISSIONS.length){
+    const m = MAP_MISSIONS[mapMissionIdx];
+    if(item.id === m.target){
+      sfx.ok();
+      confetti(55);
+      addScore(25, anchorEl || $('mapDetail'));
+      mapMissionIdx++;
+      if(mapMissionIdx >= MAP_MISSIONS.length){
+        earnBadge('map', 'v-map');
+        setFB('fbMap', 'ok',
+          '🎉 Müthiş Harita Kâşifi! Türkiye’nin 7 bölgesindeki dünya lideri değerlerini buldun! <button class="btn btn-turq btn-sm" id="goBridgeBtn" type="button">2. Bölüme Geç ▶</button>'
+        );
+        $('goBridgeBtn').addEventListener('click', () => { sfx.click(); goView('v-bridge'); });
+      } else {
+        setFB('fbMap', 'ok', `🌟 Harika! ${item.city} — ${item.title} (${item.rank}) bulundu! Sıradaki görev yukarıda!`);
+      }
+      showMapMission();
+    } else {
+      setFB('fbMap', 'info', `✨ ${item.city} şehrindeki "${item.title}" değerini keşfettin! Görev için ipucunu tekrar okuyabilirsin.`);
+    }
+  }
+}
+
+function renderMapDetail(item, autoSpeak){
+  const reg = REGIONS_META[item.reg];
+  const img = $('mdImg');
+  img.style.display = 'block';
+  $('mdFb').style.display = 'none';
+  img.src = item.img;
+  img.alt = item.title;
+  $('mdFbEmoji').textContent = item.icon;
+  $('mdFbTitle').textContent = item.title;
+  $('mdRank').textContent = item.rank;
+  $('mdRegTag').textContent = reg.name;
+  $('mdRegTag').style.borderColor = reg.color;
+  $('mdCity').textContent = '📍 ' + item.city.toLocaleUpperCase('tr-TR');
+  $('mdTitle').textContent = item.title;
+  $('mdStatName').textContent = item.statName;
+  $('mdStatVal').textContent = item.statVal;
+  $('mdBarFill').style.width = item.bar + '%';
+  $('mdDesc').textContent = item.desc;
+
+  const spk = $('mdSpk');
+  spk.dataset.audio = item.audio;
+  spk.dataset.text = `${item.city}, ${item.title}. ${item.desc}`;
+  if(autoSpeak) playVoice(item.audio, spk.dataset.text, spk);
+
+  const siblings = MAP_ITEMS.filter(x => x.reg === item.reg);
+  $('mdRegItems').innerHTML = siblings.map(s =>
+    `<button class="md-mini-chip ${s.id === item.id ? 'active' : ''}" data-id="${s.id}" type="button">${s.icon} ${s.title}</button>`
+  ).join('');
+  $('mdRegItems').querySelectorAll('.md-mini-chip').forEach(b => b.addEventListener('click', () => openMapItem(b.dataset.id, b)));
+}
+
+function setFB(id, type, html){
+  const el = $(id);
+  if(!el) return;
+  el.className = `fb-box show ${type}`;
+  el.innerHTML = html;
+}
+
+/* =========================================================
+   5. BÖLÜM 2 — YERLİ & MİLLİ KARTLARI + GELENEKTEN GELECEĞE KÖPRÜSÜ
+   ========================================================= */
+const BRIDGE_PAIRS = [
+  {
+    id:'hali', img:'gorseller/hali.jpg',
+    leftTitle:'Anadolu Halı Dokumacılığı', leftSub:'Yüzyıllık el emeği ve desen kültürü',
+    rightTitle:'Sentetik Halı İhracatı · Dünya 1.si', rightSub:'En yakın rakip Çin’in 6 katından fazla ihracat!', rightIcon:'🥇',
+    audio:'kopru_hali', fact:'Geleneksel halıcılık mirasımız modern fabrikalarla birleşti; Türkiye dokuma halı ihracatında açık ara Dünya 1.si!'
+  },
+  {
+    id:'bugday', img:'gorseller/bugday.jpg',
+    leftTitle:'Anadolu’nun Bereketli Buğdayı', leftSub:'İç Anadolu’nun altın başakları',
+    rightTitle:'Un & Bulgur 1.si · Makarna 2.si', rightSub:'Dünya sofralarına giden Türk tahıl gücü', rightIcon:'🌾',
+    audio:'kopru_bugday', fact:'Anadolu’nun bereketli buğdayları sayesinde un ve bulgur ihracatında Dünya 1.si, makarnada Dünya 2.siyiz!'
+  },
+  {
+    id:'bor', img:'gorseller/bor.jpg',
+    leftTitle:'Doğal Bor Madeni (%73 Rezerv)', leftSub:'Topraklarımızdaki eşsiz mineral',
+    rightTitle:'Bor Karbür Zırh Teknolojisi', rightSub:'Savunma sanayiinde yüksek teknolojiye dönüşüm', rightIcon:'🔬',
+    audio:'kopru_bor', fact:'Dünya bor rezervlerinin %73’üne sahibiz. Bor Karbür tesisimizle madeni yüksek teknolojili zırha dönüştürüyoruz!'
+  },
+  {
+    id:'tarim', img:'gorseller/incir.jpg',
+    leftTitle:'Bereketli Türk Bahçeleri', leftSub:'Fındık, incir, kayısı, kiraz, ayva',
+    rightTitle:'7 Ana Tarım Ürününde Dünya 1.si', rightSub:'Fındık, kayısı, kiraz, incir, ayva, keçiboynuzu, haşhaş', rightIcon:'🏆',
+    audio:'kopru_tarim', fact:'Türkiye tam 7 ana tarım ürününde Dünya Birincisi! Bahçelerimizden dünyaya sağlık ve lezzet gönderiyoruz.'
+  },
+  {
+    id:'sanat', img:'gorseller/ebru.jpg',
+    leftTitle:'İznik Çinisi & Ebru Sanatı', leftSub:'Suya ve toprağa işlenen zarafet',
+    rightTitle:'Yaşayan Kültürel Miras & Tasarım', rightSub:'Modern mimariye ve tasarıma ilham veren sanat', rightIcon:'🎨',
+    audio:'kopru_sanat', fact:'Ebru ve İznik çinisi gibi geleneksel el sanatlarımız bugün modern Türk tasarımlarına ve mimarisine ilham veriyor!'
+  }
+];
+
+let bridgeInited = false, bridgeSelLeft = null, bridgeMatches = [];
+
+function initBridgeStage(){
+  if(bridgeInited){ drawBridgeLines(); return; }
+  bridgeInited = true;
+
+  // 3 Flip Kart
+  document.querySelectorAll('#ymFlipGrid .flip-card').forEach(card => {
+    const flip = e => {
+      if(e && e.target && e.target.closest('.say-btn')) return;
+      card.classList.toggle('flipped');
+      sfx.flip();
+      if(card.classList.contains('flipped')){
+        const sp = card.querySelector('.say-btn');
+        if(sp) playVoice(sp.dataset.audio, sp.dataset.text, sp);
+        if(!card.dataset.seen){
+          card.dataset.seen = '1';
+          addScore(10, card);
+        }
+      }
+    };
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); }});
+  });
+
+  // Köprü Eşleştirme Kartları
+  const leftItems = shuffle(BRIDGE_PAIRS);
+  const rightItems = shuffle(BRIDGE_PAIRS);
+
+  $('bridgeLeft').innerHTML =
+    `<div class="bridge-col-title" style="background:var(--amber)">🏺 GELENEK &amp; KAYNAKLARIMIZ</div>` +
+    leftItems.map(p => `
+      <button class="bridge-node" data-side="L" data-id="${p.id}" type="button">
+        <img class="bn-thumb" src="${p.img}" alt="${esc(p.leftTitle)}" onerror="this.style.display='none'">
+        <div class="bn-text"><strong>${p.leftTitle}</strong><small>${p.leftSub}</small></div>
+      </button>
+    `).join('');
+
+  $('bridgeRight').innerHTML =
+    `<div class="bridge-col-title" style="background:var(--sky)">🌍 DÜNYA LİDERLİĞİ &amp; GELECEK</div>` +
+    rightItems.map(p => `
+      <button class="bridge-node" data-side="R" data-id="${p.id}" type="button">
+        <div class="bn-icon">${p.rightIcon}</div>
+        <div class="bn-text"><strong>${p.rightTitle}</strong><small>${p.rightSub}</small></div>
+      </button>
+    `).join('');
+
+  $('bridgeLeft').querySelectorAll('.bridge-node').forEach(btn => btn.addEventListener('click', () => {
+    if(btn.classList.contains('matched')) return;
+    sfx.click();
+    $('bridgeLeft').querySelectorAll('.bridge-node').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    bridgeSelLeft = btn;
+    toast('Şimdi sağ sütundan bunun karşılığı olan başarıya dokun!');
+  }));
+
+  $('bridgeRight').querySelectorAll('.bridge-node').forEach(btn => btn.addEventListener('click', () => {
+    if(btn.classList.contains('matched')) return;
+    if(!bridgeSelLeft){
+      sfx.err();
+      toast('Önce sol sütundan bir geleneksel değer seç!');
+      return;
+    }
+    const lid = bridgeSelLeft.dataset.id;
+    const rid = btn.dataset.id;
+    const pair = BRIDGE_PAIRS.find(x => x.id === lid);
+    if(lid === rid){
+      sfx.ok();
+      bridgeSelLeft.classList.remove('selected');
+      bridgeSelLeft.classList.add('matched');
+      btn.classList.add('matched');
+      bridgeMatches.push([bridgeSelLeft, btn]);
+      bridgeSelLeft = null;
+      $('bridgeCount').textContent = bridgeMatches.length;
+      addScore(20, btn);
+      confetti(35);
+      drawBridgeLines();
+      playVoice(pair.audio, pair.fact);
+      if(bridgeMatches.length === BRIDGE_PAIRS.length){
+        earnBadge('bridge', 'v-bridge');
+        confetti(90);
+        setFB('fbBridge', 'ok',
+          '🌉 Harika! Gelenekten geleceğe 5 altın köprü kurdun! <button class="btn btn-sky btn-sm" id="goTech3dBtn" type="button">3. Bölüme: 3D Hangara Geç ▶</button>'
+        );
+        $('goTech3dBtn').addEventListener('click', () => { sfx.click(); goView('v-tech3d'); });
+      } else {
+        setFB('fbBridge', 'ok', `✅ Köprü kuruldu! ${pair.fact}`);
+      }
+    } else {
+      sfx.err();
+      btn.classList.add('wrong');
+      setTimeout(() => btn.classList.remove('wrong'), 420);
+      setFB('fbBridge', 'err', '💡 Bu iki kart eşleşmedi. Sol taraftaki kaynağın hangi dünya başarısına dönüştüğüne tekrar bak!');
+    }
+  }));
+
+  window.addEventListener('resize', drawBridgeLines);
+}
+
+function drawBridgeLines(){
+  const svg = $('bridge-svg');
+  const box = $('bridgeCols');
+  if(!svg || !box) return;
+  const br = box.getBoundingClientRect();
+  if(br.width < 10) return;
+  svg.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);
+  svg.innerHTML = bridgeMatches.map(([L, R]) => {
+    const rl = L.getBoundingClientRect(), rr = R.getBoundingClientRect();
+    const x1 = rl.right - br.left, y1 = rl.top + rl.height/2 - br.top;
+    const x2 = rr.left - br.left, y2 = rr.top + rr.height/2 - br.top;
+    const cx = (x1 + x2) / 2;
+    return `<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" fill="none" stroke="#0D9488" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 4"/>
+            <circle cx="${x1}" cy="${y1}" r="5" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>
+            <circle cx="${x2}" cy="${y2}" r="5" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>`;
+  }).join('');
+}
+
+/* =========================================================
+   6. BÖLÜM 3 — 3D TEKNOLOJİ HANGARI (THREE.JS) & 14 GERÇEK FOTOĞRAF
+   ========================================================= */
+const TECH_LIST = [
+  {
+    id:'togg', domain:'kara', domainLabel:'🛣️ KARADA · OTOMOTİV', emoji:'🚗',
+    name:'Togg (T10X & T10F)', img:'gorseller/togg.jpg', audio:'tek_togg',
+    desc:'Türkiye’nin fikri ve sınai mülkiyet haklarına sahip olduğu doğuştan elektrikli akıllı otomobil projesidir.',
+    why:'Neden Önemli? Sıfır egzoz emisyonu ile doğayı korur; tasarımı, yazılımı ve markası tamamen Türkiye’ye aittir!'
+  },
+  {
+    id:'milli_tren', domain:'kara', domainLabel:'🛣️ KARADA · ULAŞIM', emoji:'🚆',
+    name:'Milli Elektrikli Tren Seti', img:'gorseller/milli_tren.jpg', audio:'tek_tren',
+    desc:'TÜRASAŞ tarafından ülkemizde üretilen, saatte 160 km ve 225 km hıza ulaşabilen modern yerli trenlerdir.',
+    why:'Neden Önemli? Şehirler arası yolculukları hızlı, güvenli, sessiz ve tamamen yerli mühendislikle çevre dostu hâle getirir!'
+  },
+  {
+    id:'altay', domain:'kara', domainLabel:'🛣️ KARADA · SAVUNMA', emoji:'🛡️',
+    name:'Altay Tankı', img:'gorseller/altay.jpg', audio:'tek_altay',
+    desc:'Modern teknolojiler ve yüksek koruma sistemleriyle geliştirilen yeni nesil milli ana muharebe tankımızdır.',
+    why:'Neden Önemli? Yüksek teknolojili yerli zırhı ve hassas kontrol sistemleriyle ülkemizin kara savunma gücünü temsil eder.'
+  },
+  {
+    id:'siper', domain:'kara', domainLabel:'🛣️ KARADA · HAVA SAVUNMA', emoji:'🚀',
+    name:'Siper, Hisar, Tayfun, Atmaca & SOM', img:'gorseller/siper.jpg', audio:'tek_siper',
+    desc:'Ülkemizin gökyüzünü ve denizlerini koruyan uzun ve orta menzilli yerli hava savunma ve füze ailemizdir.',
+    why:'Neden Önemli? Türk mühendislerinin geliştirdiği hassas radarlar ve yazılımlarla vatan semalarını koruyan güçlü bir kalkan oluşturur.'
+  },
+  {
+    id:'bor_karbur', domain:'kara', domainLabel:'🛣️ KARADA · İLERİ MALZEME', emoji:'💎',
+    name:'Bor Karbür Tesisi', img:'gorseller/bor.jpg', audio:'tek_bor_karbur',
+    desc:'Dünyada %73 rezervle lider olduğumuz bor madenini yüksek katma değerli zırh malzemesine dönüştüren milli tesistir.',
+    why:'Neden Önemli? Ham madeni işleyerek elmastan sonra en sert malzemelerden biri olan bor karbür üretmemizi sağlar!'
+  },
+  {
+    id:'kaan', domain:'hava', domainLabel:'✈️ HAVADA · HAVACILIK', emoji:'✈️',
+    name:'KAAN (Milli Muharip Uçak)', img:'gorseller/kaan.jpg', audio:'tek_kaan',
+    desc:'TUSAŞ tarafından geliştirilen, 5. nesil gelişmiş havacılık teknolojilerine sahip yerli ve milli uçağımızdır.',
+    why:'Neden Önemli? Dünyada 5. nesil uçak üretebilen çok az ülke vardır! KAAN, Türk mühendisliğinin gökyüzündeki dev başarısıdır.'
+  },
+  {
+    id:'kizilelma', domain:'hava', domainLabel:'✈️ HAVADA · İNSANSIZ UÇAK', emoji:'🛫',
+    name:'Bayraktar Kızılelma', img:'gorseller/kizilelma.jpg', audio:'tek_kizilelma',
+    desc:'Türkiye’nin ilk jet motorlu insansız savaş uçağıdır; kısa pistli gemilere iniş-kalkış yapabilme kabiliyetine sahiptir.',
+    why:'Neden Önemli? Yapay zekâ destekli uçuş bilgisayarlarıyla geleceğin havacılık teknolojilerine öncülük eder!'
+  },
+  {
+    id:'tb2', domain:'hava', domainLabel:'✈️ HAVADA · SİHA', emoji:'🛩️',
+    name:'Bayraktar TB2 & Akıncı', img:'gorseller/tb2.jpg', audio:'tek_tb2',
+    desc:'Baykar tarafından geliştirilen ve dünyanın pek çok ülkesine ihraç edilen milli insansız hava araçlarımızdır.',
+    why:'Neden Önemli? Yüksek teknoloji ihracatımızla dünyaya Türk mühendisliğinin başarısını kanıtlamıştır!'
+  },
+  {
+    id:'anka3', domain:'hava', domainLabel:'✈️ HAVADA · DELTA KANAT', emoji:'🦅',
+    name:'TUSAŞ ANKA-3', img:'gorseller/anka3.jpg', audio:'tek_anka3',
+    desc:'TUSAŞ tarafından geliştirilen, radara yakalanma olasılığı düşük özel delta (uçan kanat) tasarımlı insansız hava aracıdır.',
+    why:'Neden Önemli? Aerodinamik uçan kanat tasarımıyla çok ileri düzey havacılık mühendisliği başarısıdır.'
+  },
+  {
+    id:'hurjet', domain:'hava', domainLabel:'✈️ HAVADA · JET EĞİTİM', emoji:'⚡',
+    name:'TUSAŞ HÜRJET', img:'gorseller/hurjet.jpg', audio:'tek_hurjet',
+    desc:'Türkiye’nin ilk jet motorlu eğitim ve hafif taarruz uçağıdır; ses hızının üzerine çıkabilir.',
+    why:'Neden Önemli? Geleceğin Türk pilotları artık kendi ülkemizde tasarlanan modern milli jetlerle eğitim alacak!'
+  },
+  {
+    id:'atak_gokbey', domain:'hava', domainLabel:'✈️ HAVADA · HELİKOPTER', emoji:'🚁',
+    name:'ATAK & GÖKBEY Helikopterleri', img:'gorseller/atak_gokbey.jpg', audio:'tek_atak',
+    desc:'TUSAŞ üretimi T129 ATAK ve tamamen yerli tasarım T625 GÖKBEY genel maksat helikopterleridir.',
+    why:'Neden Önemli? GÖKBEY; ambulans, arama-kurtarma ve ulaşım görevlerinde en zorlu dağ koşullarında bile uçabilir!'
+  },
+  {
+    id:'tcg_anadolu', domain:'deniz', domainLabel:'⚓ DENİZDE · SİHA GEMİSİ', emoji:'🚢',
+    name:'TCG Anadolu', img:'gorseller/tcg_anadolu.jpg', audio:'tek_anadolu',
+    desc:'Dünyanın ilk SİHA gemisi olarak nitelendirilen, yerli tersanelerimizde inşa edilen çok maksatlı dev gemimizdir.',
+    why:'Neden Önemli? Üzerinden insansız hava araçları kalkabilir ve afet durumlarında dev bir yüzer hastane görevi de görebilir!'
+  },
+  {
+    id:'sondaj', domain:'deniz', domainLabel:'⚓ DENİZDE · ENERJİ FİLOSU', emoji:'⛽',
+    name:'Milli Sondaj Gemileri', img:'gorseller/sondaj_gemisi.jpg', audio:'tek_sondaj',
+    desc:'Fatih, Yavuz, Kanuni ve Abdülhamid Han gemilerimiz denizlerin binlerce metre altında enerji arar.',
+    why:'Neden Önemli? Karadeniz’deki Sakarya Gaz Sahası’nı keşfederek evlerimize kendi milli doğalgazımızı ulaştırdılar!'
+  },
+  {
+    id:'turksat6a', domain:'uzay', domainLabel:'🛰️ UZAYDA · HABERLEŞME', emoji:'🛰️',
+    name:'Türksat 6A & İMECE & Göktürk', img:'gorseller/turksat6a.jpg', audio:'tek_uzay',
+    desc:'Türksat 6A tamamen yerli ve milli ilk haberleşme uydumuz; İMECE ve Göktürk ise uzaydan dünyayı izleyen yüksek çözünürlüklü keşif uydularımızdır.',
+    why:'Neden Önemli? Türkiye, kendi haberleşme uydusunu üretebilen dünyadaki sayılı ülkeler arasına girerek uzayda da söz sahibi oldu!'
+  }
+];
+
+let techInited = false, techSeen = new Set(['togg']), activeTechFilter = 'all';
+
+function initTechStage(){
+  if(techInited) return;
+  techInited = true;
+
+  renderTechGrid();
+  selectTech('togg', false);
+
+  $('techFilters').querySelectorAll('.fchip').forEach(btn => btn.addEventListener('click', () => {
+    sfx.click();
+    activeTechFilter = btn.dataset.f;
+    $('techFilters').querySelectorAll('.fchip').forEach(b => b.classList.toggle('active', b === btn));
+    renderTechGrid();
+  }));
+
+  $('threeTabs').querySelectorAll('.td-tab').forEach(tab => tab.addEventListener('click', () => {
+    sfx.click();
+    switchThreeModel(tab.dataset.m);
+  }));
+
+  $('toDomainGameBtn').addEventListener('click', () => {
+    sfx.ok();
+    earnBadge('tech', 'v-tech3d');
+    goView('v-domain');
+  });
+}
+
+function renderTechGrid(){
+  const list = activeTechFilter === 'all' ? TECH_LIST : TECH_LIST.filter(t => t.domain === activeTechFilter);
+  $('techGrid').innerHTML = list.map(t => `
+    <button class="tech-card ${techSeen.has(t.id) ? 'seen' : ''}" data-tid="${t.id}" type="button">
+      <div class="tc-img">
+        <img src="${t.img}" alt="${esc(t.name)}" onerror="this.style.display='none'">
+        <span class="tc-check">✓</span>
+      </div>
+      <div class="tc-info">
+        <strong>${t.name}</strong>
+        <small>${t.domainLabel.split('·')[0].trim()}</small>
+      </div>
+    </button>
+  `).join('');
+
+  $('techGrid').querySelectorAll('.tech-card').forEach(card => card.addEventListener('click', () => {
+    selectTech(card.dataset.tid, true, card);
+  }));
+}
+
+function selectTech(id, speakNow, anchorEl){
+  const t = TECH_LIST.find(x => x.id === id);
+  if(!t) return;
+  sfx.pop();
+
+  if(!techSeen.has(id)){
+    techSeen.add(id);
+    $('techSeenCount').textContent = techSeen.size;
+    addScore(10, anchorEl || $('techSpot'));
+    if(techSeen.size >= 5) earnBadge('tech', 'v-tech3d');
+  }
+
+  document.querySelectorAll('.tech-card').forEach(c => {
+    c.classList.toggle('active', c.dataset.tid === id);
+    if(techSeen.has(c.dataset.tid)) c.classList.add('seen');
+  });
+
+  const img = $('tsImg');
+  img.style.display = 'block';
+  img.nextElementSibling.style.display = 'none';
+  img.src = t.img; img.alt = t.name;
+  $('tsEmoji').textContent = t.emoji;
+  $('tsFbTitle').textContent = t.name;
+  $('tsDomain').textContent = t.domainLabel;
+  $('tsTitle').textContent = t.name;
+  $('tsDesc').textContent = t.desc;
+  $('tsWhy').textContent = '💡 ' + t.why;
+
+  const sp = $('tsSpk');
+  sp.dataset.audio = t.audio;
+  sp.dataset.text = `${t.name}. ${t.desc} ${t.why}`;
+  if(speakNow) playVoice(t.audio, sp.dataset.text, sp);
+
+  switchThreeModel(t.domain);
+}
+
+/* ---------- THREE.JS 3D TEKNOLOJİ SAHNESİ ---------- */
+let threeReady = false, threeModels = {}, activeThreeDomain = 'kara', threePivot = null, threeRing = null, threeStars = null;
+
+function initThreeHangar(retries = 12){
+  if(threeReady) return;
+  if(!window.THREE){
+    if(retries > 0) setTimeout(() => initThreeHangar(retries - 1), 250);
+    return;
+  }
+  try{
+    const canvas = $('three-canvas');
+    const w = canvas.parentElement.clientWidth || 640;
+    const h = 330;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(w, h);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+    camera.position.set(0, 2.5, 8.2);
+    camera.lookAt(0, 0.25, 0);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const keyLight = new THREE.DirectionalLight(0xe0f2fe, 1.25);
+    keyLight.position.set(6, 9, 7);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x14b8a6, 0.9);
+    rimLight.position.set(-7, 4, -5);
+    scene.add(rimLight);
+
+    // Yıldız tozu arka plan
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = [];
+    for(let i = 0; i < 160; i++){
+      starPos.push((Math.random()-0.5)*26, (Math.random()-0.5)*14, -4 - Math.random()*14);
+    }
+    starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+    threeStars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color:0x7dd3fc, size:0.09, transparent:true, opacity:0.8 }));
+    scene.add(threeStars);
+
+    // Holografik Dönen Platform
+    const base = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.8, 3.1, 0.24, 36),
+      new THREE.MeshStandardMaterial({ color:0x1e293b, metalness:0.55, roughness:0.35 })
+    );
+    base.position.y = -1.35;
+    scene.add(base);
+
+    threeRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.95, 0.045, 12, 60),
+      new THREE.MeshBasicMaterial({ color:0x14b8a6 })
+    );
+    threeRing.rotation.x = Math.PI / 2;
+    threeRing.position.y = -1.2;
+    scene.add(threeRing);
+
+    threePivot = new THREE.Group();
+    scene.add(threePivot);
+
+    const mTurq = new THREE.MeshStandardMaterial({ color:0x0d9488, metalness:0.45, roughness:0.25 });
+    const mSilver = new THREE.MeshStandardMaterial({ color:0xdbeafe, metalness:0.5, roughness:0.3 });
+    const mSlate = new THREE.MeshStandardMaterial({ color:0x334155, metalness:0.4, roughness:0.4 });
+    const mGlass = new THREE.MeshStandardMaterial({ color:0x0f172a, metalness:0.85, roughness:0.12 });
+    const mGold = new THREE.MeshStandardMaterial({ color:0xf59e0b, metalness:0.65, roughness:0.25 });
+    const mBlue = new THREE.MeshStandardMaterial({ color:0x0284c7, metalness:0.45, roughness:0.25 });
+    const mRed = new THREE.MeshBasicMaterial({ color:0xef4444 });
+    const mGlow = new THREE.MeshBasicMaterial({ color:0x38bdf8 });
+
+    /* 1) KARADA: 3D TOGG T10X SUV */
+    const car = new THREE.Group();
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.72, 1.65), mTurq);
+    chassis.position.y = -0.35; car.add(chassis);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.62, 1.48), mGlass);
+    cabin.position.set(-0.12, 0.28, 0); car.add(cabin);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.08, 1.42), mTurq);
+    roof.position.set(-0.12, 0.61, 0); car.add(roof);
+    const grille = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.34, 1.2), mGlass);
+    grille.position.set(1.74, -0.32, 0); car.add(grille);
+    [-0.55, 0.55].forEach(z => {
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.32), mGlow);
+      hl.position.set(1.75, -0.22, z); car.add(hl);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, 0.42), mRed);
+      tl.position.set(-1.75, -0.22, z); car.add(tl);
+    });
+    const wGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.28, 20);
+    const rimGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.3, 12);
+    [[-1.08, -0.72, 0.82], [1.08, -0.72, 0.82], [-1.08, -0.72, -0.82], [1.08, -0.72, -0.82]].forEach(([x,y,z]) => {
+      const tire = new THREE.Mesh(wGeo, mSlate); tire.rotation.x = Math.PI/2; tire.position.set(x,y,z); car.add(tire);
+      const rim = new THREE.Mesh(rimGeo, mSilver); rim.rotation.x = Math.PI/2; rim.position.set(x,y,z); car.add(rim);
+    });
+    car.position.y = 0.05;
+    threeModels.kara = car;
+
+    /* 2) HAVADA: 3D KAAN 5. NESİL MİLLİ UÇAK */
+    const jet = new THREE.Group();
+    const fuse = new THREE.Mesh(new THREE.ConeGeometry(0.42, 4.2, 6), mSilver);
+    fuse.rotation.z = -Math.PI / 2; fuse.position.x = 0.3; jet.add(fuse);
+    const rearBody = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.42, 0.92), mSlate);
+    rearBody.position.set(-0.65, -0.02, 0); jet.add(rearBody);
+    const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), mGold);
+    canopy.scale.set(2.1, 0.72, 0.85); canopy.position.set(0.6, 0.26, 0); jet.add(canopy);
+    // Delta kanatlar
+    const wingShape = new THREE.Shape();
+    wingShape.moveTo(0.8, 0); wingShape.lineTo(-1.1, 2.3); wingShape.lineTo(-1.6, 2.1); wingShape.lineTo(-1.3, 0);
+    wingShape.lineTo(-1.6, -2.1); wingShape.lineTo(-1.1, -2.3); wingShape.closePath();
+    const wings = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, { depth:0.08, bevelEnabled:false }), mSilver);
+    wings.rotation.x = Math.PI / 2; wings.position.y = 0.04; jet.add(wings);
+    // Çift eğik kuyruk (5. nesil)
+    [-0.55, 0.55].forEach((z, idx) => {
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.9, 0.07), mSlate);
+      fin.position.set(-1.35, 0.45, z);
+      fin.rotation.x = idx === 0 ? -0.35 : 0.35;
+      jet.add(fin);
+      const burner = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.19, 0.35, 12), mGlow);
+      burner.rotation.z = Math.PI/2; burner.position.set(-1.82, -0.02, z*0.48); jet.add(burner);
+    });
+    jet.position.y = 0.45;
+    threeModels.hava = jet;
+
+    /* 3) DENİZDE: 3D TCG ANADOLU SİHA GEMİSİ */
+    const ship = new THREE.Group();
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.75, 1.35), mSlate);
+    hull.position.y = -0.35; ship.add(hull);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(4.7, 0.12, 1.55), mSilver);
+    deck.position.y = 0.06; ship.add(deck);
+    const ramp = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.14, 1.4), mSilver);
+    ramp.position.set(2.1, 0.24, 0); ramp.rotation.z = 0.34; ship.add(ramp);
+    const island = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.95, 0.38), mSlate);
+    island.position.set(-0.3, 0.58, -0.52); ship.add(island);
+    const bridgeWin = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.18, 0.41), mGlow);
+    bridgeWin.position.set(-0.2, 0.85, -0.52); ship.add(bridgeWin);
+    // Güvertede 3 mini SİHA
+    [-1.2, -0.2, 0.8].forEach(x => {
+      const d = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.08, 0.55), mTurq);
+      d.position.set(x, 0.18, 0.28); ship.add(d);
+    });
+    const sea = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.65, 2.65, 0.08, 32),
+      new THREE.MeshStandardMaterial({ color:0x0284c7, transparent:true, opacity:0.65 })
+    );
+    sea.position.y = -0.78; ship.add(sea);
+    threeModels.deniz = ship;
+
+    /* 4) UZAYDA: 3D TÜRKSAT 6A UYDUSU */
+    const sat = new THREE.Group();
+    const satBus = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 1.25, 6), mGold);
+    sat.add(satBus);
+    const dish = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.32, 20, 1, true), mSilver);
+    dish.rotation.z = -Math.PI / 2; dish.position.set(0.85, 0, 0); sat.add(dish);
+    [-1, 1].forEach(dir => {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.8), mSilver);
+      arm.position.set(0, 0, dir * 0.85); sat.add(arm);
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.06, 2.2), mBlue);
+      panel.position.set(0, 0, dir * 2.1); panel.rotation.z = 0.25; sat.add(panel);
+      const border = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.04, 2.26), mGlow);
+      border.position.set(0, -0.02, dir * 2.1); border.rotation.z = 0.25; sat.add(border);
+    });
+    sat.position.y = 0.4;
+    threeModels.uzay = sat;
+
+    Object.values(threeModels).forEach(m => { m.visible = false; threePivot.add(m); });
+    threeModels.kara.visible = true;
+
+    let dragging = false, lastX = 0;
+    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; });
+    window.addEventListener('pointerup', () => dragging = false);
+    window.addEventListener('pointermove', e => {
+      if(!dragging) return;
+      threePivot.rotation.y += (e.clientX - lastX) * 0.012;
+      lastX = e.clientX;
+    });
+
+    let t = 0;
+    function animate(){
+      requestAnimationFrame(animate);
+      if(currentView !== 'v-tech3d') return;
+      t += 0.016;
+      if(!dragging) threePivot.rotation.y += 0.008;
+      threePivot.position.y = Math.sin(t * 2) * 0.09;
+      threeRing.rotation.z = t * 0.6;
+      threeStars.rotation.y = t * 0.04;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      const nw = canvas.parentElement.clientWidth || 640;
+      camera.aspect = nw / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, h);
+    });
+    threeReady = true;
+  }catch(e){}
+}
+
+const THREE_LABELS = {
+  kara: '🚗 3D MODEL: TOGG T10X · KARADA',
+  hava: '✈️ 3D MODEL: KAAN MİLLİ UÇAK · HAVADA',
+  deniz: '⚓ 3D MODEL: TCG ANADOLU · DENİZDE',
+  uzay: '🛰️ 3D MODEL: TÜRKSAT 6A UYDUSU · UZAYDA'
+};
+
+function switchThreeModel(domain){
+  activeThreeDomain = domain;
+  $('threeModelLabel').textContent = THREE_LABELS[domain] || THREE_LABELS.kara;
+  $('threeTabs').querySelectorAll('.td-tab').forEach(b => b.classList.toggle('active', b.dataset.m === domain));
+  if(threeReady && threeModels[domain]){
+    Object.entries(threeModels).forEach(([k, m]) => { m.visible = (k === domain); });
+    if(threePivot) threePivot.rotation.y = -0.5;
+  }
+}
+
+/* =========================================================
+   7. BÖLÜM 4 — KARADA, HAVADA, DENİZDE, UZAYDA GÖREV OYUNU
+   ========================================================= */
+const DOMAIN_QUIZ = [
+  {
+    name:'Togg (T10X & T10F)', answer:'kara', img:'gorseller/togg.jpg', emoji:'🚗', audioQ:'soru_togg', audioF:'bilgi_togg',
+    fact:'Togg, Türkiye’nin fikri ve sınai mülkiyetine sahip olduğu doğuştan elektrikli akıllı otomobilidir! Çevreci elektrik motoruyla yollarımızda sessizce ilerler.'
+  },
+  {
+    name:'KAAN (Milli Muharip Uçak)', answer:'hava', img:'gorseller/kaan.jpg', emoji:'✈️', audioQ:'soru_kaan', audioF:'bilgi_kaan',
+    fact:'KAAN, TUSAŞ’ın geliştirdiği 5. nesil savaş uçağımızdır! Ülkemizi dünyada bu ileri havacılık teknolojisini üretebilen sayılı ülkeler arasına taşıdı.'
+  },
+  {
+    name:'TCG Anadolu', answer:'deniz', img:'gorseller/tcg_anadolu.jpg', emoji:'🚢', audioQ:'soru_anadolu', audioF:'bilgi_anadolu',
+    fact:'TCG Anadolu, dünyanın ilk SİHA gemisi olarak anılan milli gemimizdir! Denizlerde görev yapar, ayrıca afetlerde dev bir yüzer hastane olabilir.'
+  },
+  {
+    name:'Türksat 6A', answer:'uzay', img:'gorseller/turksat6a.jpg', emoji:'🛰️', audioQ:'soru_turksat', audioF:'bilgi_turksat',
+    fact:'Türksat 6A, tamamen yerli ve milli imkânlarla üretilen ilk haberleşme uydumuzdur! Uzayda 35.786 km yükseklikten televizyon ve iletişim sinyalleri taşır.'
+  },
+  {
+    name:'Bayraktar Kızılelma', answer:'hava', img:'gorseller/kizilelma.jpg', emoji:'🛫', audioQ:'soru_kizilelma', audioF:'bilgi_kizilelma',
+    fact:'Bayraktar Kızılelma, Türkiye’nin ilk jet motorlu insansız savaş uçağıdır! Uçak gemilerine iniş-kalkış yapabilme kabiliyetiyle havacılıkta çığır açmıştır.'
+  },
+  {
+    name:'Milli Elektrikli Tren Seti', answer:'kara', img:'gorseller/milli_tren.jpg', emoji:'🚆', audioQ:'soru_tren', audioF:'bilgi_tren',
+    fact:'TÜRASAŞ tarafından üretilen Milli Elektrikli Trenimiz saatte 160 ve 225 km hıza ulaşarak raylarda yerli ve konforlu ulaşım sağlar!'
+  },
+  {
+    name:'İMECE & Göktürk Uyduları', answer:'uzay', img:'gorseller/imece.jpg', emoji:'🛰️', audioQ:'soru_imece', audioF:'bilgi_imece',
+    fact:'İMECE ve Göktürk uydularımız uzaydan çok yüksek çözünürlüklü görüntüler çekerek tarım, orman, afet takibi ve haritacılığa büyük destek verir!'
+  },
+  {
+    name:'Milli Sondaj Gemisi (Kanuni · Abdülhamid Han)', answer:'deniz', img:'gorseller/sondaj_gemisi.jpg', emoji:'⛽', audioQ:'soru_sondaj', audioF:'bilgi_sondaj',
+    fact:'Fatih, Yavuz, Kanuni ve Abdülhamid Han sondaj gemilerimiz Karadeniz’de kendi milli doğalgazımızı keşfedip ülkemizin enerji gücünü büyüttü!'
+  },
+  {
+    name:'ATAK & GÖKBEY Helikopteri', answer:'hava', img:'gorseller/atak_gokbey.jpg', emoji:'🚁', audioQ:'soru_atak', audioF:'bilgi_atak',
+    fact:'TUSAŞ tarafından üretilen T129 ATAK ve T625 GÖKBEY helikopterlerimiz havacılıkta yüksek manevra gücü ve yerli mühendisliğin gururudur!'
+  },
+  {
+    name:'Altay Tankı', answer:'kara', img:'gorseller/altay.jpg', emoji:'🛡️', audioQ:'soru_altay', audioF:'bilgi_altay',
+    fact:'Altay, yeni nesil milli ana muharebe tankımızdır! Gelişmiş koruma sistemleri ve yerli mühendislik çözümleriyle karada üstün performans sunar.'
+  }
+];
+
+const DOMAIN_NAMES = { kara:'Karada', hava:'Havada', deniz:'Denizde', uzay:'Uzayda' };
+let dgInited = false, dgIdx = 0, dgLocked = false;
+
+function initDomainStage(){
+  if(!dgInited){
+    dgInited = true;
+    // Tıklama ve Sürükle-Bırak desteği
+    const zones = document.querySelectorAll('#dgZones .domain-zone');
+    zones.forEach(z => {
+      z.addEventListener('click', () => handleDomainPick(z.dataset.d, z));
+      z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('drag-over'); });
+      z.addEventListener('dragleave', () => z.classList.remove('drag-over'));
+      z.addEventListener('drop', e => {
+        e.preventDefault(); z.classList.remove('drag-over');
+        handleDomainPick(z.dataset.d, z);
+      });
+    });
+
+    $('dgCard').addEventListener('dragstart', e => {
+      if(dgLocked){ e.preventDefault(); return; }
+      e.dataTransfer.setData('text/plain', 'tech');
+    });
+
+    $('dgNextBtn').addEventListener('click', () => {
+      sfx.click();
+      dgIdx++;
+      if(dgIdx >= DOMAIN_QUIZ.length){
+        earnBadge('domain', 'v-domain');
+        confetti(110);
+        sfx.fanfare();
+        goView('v-paint');
+      } else {
+        loadDomainRound();
+      }
+    });
+  }
+  loadDomainRound();
+}
+
+function loadDomainRound(){
+  if(dgIdx >= DOMAIN_QUIZ.length) dgIdx = 0;
+  dgLocked = false;
+  const q = DOMAIN_QUIZ[dgIdx];
+  $('dgRoundBadge').textContent = `🎯 GÖREV ${dgIdx + 1} / ${DOMAIN_QUIZ.length}`;
+  $('dgDots').innerHTML = DOMAIN_QUIZ.map((_, i) =>
+    `<span class="dg-dot ${i < dgIdx ? 'done' : i === dgIdx ? 'on' : ''}"></span>`
+  ).join('');
+
+  const img = $('dgImg');
+  img.style.display = 'block';
+  img.nextElementSibling.style.display = 'none';
+  img.src = q.img; img.alt = q.name;
+  $('dgEmoji').textContent = q.emoji;
+  $('dgFbName').textContent = q.name;
+  $('dgName').textContent = q.name;
+
+  const sp = $('dgSpk');
+  sp.dataset.audio = q.audioQ;
+  sp.dataset.text = `${q.name}. Bu yerli ve milli teknolojimiz karada mı, havada mı, denizde mi, yoksa uzayda mı görev yapar?`;
+
+  $('dgFactReveal').classList.remove('show');
+  $('fbDomain').className = 'fb-box';
+}
+
+function handleDomainPick(picked, anchorEl){
+  if(dgLocked) return;
+  const q = DOMAIN_QUIZ[dgIdx];
+  if(picked === q.answer){
+    dgLocked = true;
+    sfx.ok();
+    confetti(45);
+    addScore(20, anchorEl);
+    $('fbDomain').className = 'fb-box';
+    const dName = DOMAIN_NAMES[q.answer];
+    $('dgFactHead').textContent = `✅ Doğru Bildin! ${q.name} → ${dName.toLocaleUpperCase('tr-TR')} görev yapar!`;
+    $('dgFactBody').textContent = q.fact;
+    const fSp = $('dgFactSpk');
+    fSp.dataset.audio = q.audioF;
+    fSp.dataset.text = `Harika! ${q.name}, ${dName} görev yapar. ${q.fact}`;
+    $('dgNextBtn').textContent = dgIdx === DOMAIN_QUIZ.length - 1 ? '🎨 Boyama Atölyesine Geç ▶' : 'Sıradaki Görev ▶';
+    $('dgFactReveal').classList.add('show');
+    playVoice(q.audioF, fSp.dataset.text, fSp);
+    if(dgIdx === DOMAIN_QUIZ.length - 1) earnBadge('domain', 'v-domain');
+  } else {
+    sfx.err();
+    anchorEl.classList.add('shake');
+    setTimeout(() => anchorEl.classList.remove('shake'), 400);
+    setFB('fbDomain', 'err', `🧭 ${q.name} orada çalışmaz! Fotoğrafa dikkatlice bakıp başka bir görev alanı seç!`);
+    playVoice('tekrar_dene', 'Tekrar dene! Fotoğrafa dikkatlice bak, bu aracımız nerede hareket eder?');
+  }
+}
+
+/* =========================================================
+   8. BÖLÜM 5 — DİJİTAL SERGİ BOYAMA ATÖLYESİ (4 ÖZGÜN İLLÜSTRASYON)
+   ========================================================= */
+/* MEB Uyumlu 12 Renk Paleti (Kırmızı, sarı, yeşil asla yan yana değil!) */
+const SAFE_PALETTE = [
+  { hex:'#0D9488', name:'Anadolu Turkuazı' },
+  { hex:'#0284C7', name:'Gök Mavisi' },
+  { hex:'#1E3A8A', name:'Gece Laciverti' },
+  { hex:'#7C3AED', name:'Lavanta Moru' },
+  { hex:'#EC4899', name:'Gül Pembesi' },
+  { hex:'#D22027', name:'Al Kırmızı' },
+  { hex:'#FFFFFF', name:'Kar Beyazı' },
+  { hex:'#1E293B', name:'Kömür Siyahı' },
+  { hex:'#92400E', name:'Toprak Kahvesi' },
+  { hex:'#EA580C', name:'Kayısı Turuncusu' },
+  { hex:'#F59E0B', name:'Güneş Altını' },
+  { hex:'#38BDF8', name:'Buz Mavisi' }
+];
+
+const PAINT_TEMPLATES = {
+  togg: {
+    title:'🎨 Togg T10X — Yerli Akıllı Otomobil',
+    refImg:'gorseller/togg.jpg',
+    refCap:'📷 Gerçek Fotoğraf: Togg T10X',
+    svg:`
+      <rect class="paintable" x="0" y="0" width="800" height="310" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <circle class="paintable" cx="690" cy="85" r="46" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <path class="paintable" d="M 90,95 Q 110,60 150,70 Q 175,45 215,65 Q 245,65 245,95 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <path class="paintable" d="M 430,85 Q 455,55 495,66 Q 525,48 555,70 Q 580,72 575,92 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <polygon class="paintable" points="0,310 155,155 315,310" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <polygon class="paintable" points="220,310 410,135 610,310" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <polygon class="paintable" points="510,310 675,170 800,280 800,310" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <rect class="paintable" x="0" y="310" width="800" height="190" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <rect class="paintable" x="30" y="425" width="110" height="18" rx="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+      <rect class="paintable" x="345" y="425" width="110" height="18" rx="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+      <rect class="paintable" x="660" y="425" width="110" height="18" rx="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+      <!-- TOGG T10X SUV Gövdesi -->
+      <path class="paintable" d="M 155,345 L 175,260 Q 190,235 245,228 L 320,175 Q 360,158 520,162 L 605,225 L 655,240 Q 685,255 685,315 L 675,355 L 155,355 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Ön & Arka Camlar -->
+      <path class="paintable" d="M 325,184 L 440,182 L 440,242 L 265,242 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <path class="paintable" d="M 455,182 L 515,183 L 575,242 L 455,242 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <!-- Ön Lale Izgara & Farlar -->
+      <rect class="paintable" x="645" y="255" width="38" height="24" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <rect class="paintable" x="160" y="268" width="30" height="22" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <!-- Kapı Çizgisi & Alt Şerit -->
+      <rect class="paintable" x="290" y="285" width="235" height="58" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <!-- Tekerlekler & Jantlar -->
+      <circle class="paintable" cx="265" cy="355" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5"/>
+      <circle class="paintable" cx="265" cy="355" r="30" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <circle class="paintable" cx="565" cy="355" r="54" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5"/>
+      <circle class="paintable" cx="565" cy="355" r="30" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <text x="410" y="322" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="22" fill="#0F172A" pointer-events="none">TOGG T10X</text>
+    `
+  },
+  kaan: {
+    title:'✈️ KAAN — 5. Nesil Milli Muharip Uçak',
+    refImg:'gorseller/kaan.jpg',
+    refCap:'📷 Gerçek Fotoğraf: TUSAŞ KAAN',
+    svg:`
+      <rect class="paintable" x="0" y="0" width="800" height="500" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <circle class="paintable" cx="110" cy="95" r="48" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <path class="paintable" d="M 520,100 Q 545,62 590,74 Q 620,48 665,70 Q 705,72 700,104 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <path class="paintable" d="M 70,415 Q 100,375 150,388 Q 185,360 230,388 Q 270,388 265,420 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <path class="paintable" d="M 530,430 Q 560,390 615,402 Q 655,375 700,404 Q 740,406 735,438 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <!-- Jet İzi -->
+      <polygon class="paintable" points="165,285 35,340 48,370 185,315" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <polygon class="paintable" points="180,312 65,380 82,405 205,335" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <!-- Üst ve Alt Delta Kanatlar -->
+      <polygon class="paintable" points="480,225 270,95 230,135 340,255" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <polygon class="paintable" points="465,280 285,415 240,375 345,270" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <!-- Çift Kuyruk -->
+      <polygon class="paintable" points="235,255 150,155 120,175 180,275" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <polygon class="paintable" points="235,305 160,365 130,340 190,295" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <!-- KAAN Gövde -->
+      <path class="paintable" d="M 705,215 L 555,198 L 300,235 L 175,280 L 195,320 L 340,300 L 575,260 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Kokpit Camı -->
+      <path class="paintable" d="M 480,206 Q 550,170 612,205 Q 550,225 480,222 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <!-- Ay-Yıldız Amblemi -->
+      <circle class="paintable" cx="375" cy="268" r="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <polygon class="paintable" points="650,145 658,165 680,165 662,178 669,198 650,185 631,198 638,178 620,165 642,165" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+      <text x="410" y="472" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="22" fill="#0F172A" pointer-events="none">MİLLİ MUHARİP UÇAK · KAAN</text>
+    `
+  },
+  cini: {
+    title:'🏺 İznik Çinisi & Geleneksel Lale Motifi',
+    refImg:'gorseller/cini.jpg',
+    refCap:'📷 Gerçek Fotoğraf: İznik Çinisi',
+    svg:`
+      <rect class="paintable" x="0" y="0" width="800" height="500" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <rect class="paintable" x="35" y="28" width="730" height="444" rx="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <rect class="paintable" x="62" y="54" width="676" height="392" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <!-- 4 Köşe Madalyonu -->
+      <circle class="paintable" cx="115" cy="105" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <circle class="paintable" cx="685" cy="105" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <circle class="paintable" cx="115" cy="395" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <circle class="paintable" cx="685" cy="395" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <!-- Merkez Sekizgen Yıldız Çerçeve -->
+      <polygon class="paintable" points="400,72 478,125 568,125 568,205 620,250 568,295 568,375 478,375 400,428 322,375 232,375 232,295 180,250 232,205 232,125 322,125" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <circle class="paintable" cx="400" cy="250" r="132" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <!-- Geleneksel Türk Lalesi -->
+      <path class="paintable" d="M 400,130 C 365,180 365,265 400,315 C 435,265 435,180 400,130 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <path class="paintable" d="M 400,315 C 335,290 310,220 342,155 C 368,192 372,265 400,315 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <path class="paintable" d="M 400,315 C 465,290 490,220 458,155 C 432,192 428,265 400,315 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <!-- Lale Yaprakları -->
+      <path class="paintable" d="M 400,315 C 340,320 295,295 280,255 C 318,265 360,290 400,315 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <path class="paintable" d="M 400,315 C 460,320 505,295 520,255 C 482,265 440,290 400,315 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <rect class="paintable" x="392" y="315" width="16" height="58" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <!-- Yan Süsleme Çiçekleri -->
+      <circle class="paintable" cx="145" cy="250" r="28" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <circle class="paintable" cx="655" cy="250" r="28" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <circle class="paintable" cx="145" cy="250" r="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+      <circle class="paintable" cx="655" cy="250" r="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+    `
+  },
+  bereket: {
+    title:'🌰 Anadolu Bereket Sepeti (Fındık · İncir · Kayısı · Çay)',
+    refImg:'gorseller/findik.jpg',
+    refCap:'📷 Gerçek Fotoğraf: Anadolu Ürünleri',
+    svg:`
+      <rect class="paintable" x="0" y="0" width="800" height="330" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <circle class="paintable" cx="695" cy="82" r="44" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <rect class="paintable" x="0" y="330" width="800" height="170" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <!-- Sepet Gövdesi -->
+      <path class="paintable" d="M 165,275 L 535,275 L 485,430 Q 350,455 215,430 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5"/>
+      <rect class="paintable" x="150" y="255" width="400" height="32" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <line x1="250" y1="288" x2="275" y2="436" stroke="#0F172A" stroke-width="3" pointer-events="none"/>
+      <line x1="350" y1="288" x2="350" y2="442" stroke="#0F172A" stroke-width="3" pointer-events="none"/>
+      <line x1="450" y1="288" x2="425" y2="436" stroke="#0F172A" stroke-width="3" pointer-events="none"/>
+      <!-- Fındıklar -->
+      <ellipse class="paintable" cx="235" cy="215" rx="44" ry="48" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <path class="paintable" d="M 193,205 Q 235,165 277,205 Q 235,190 193,205 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <!-- Aydın İnciri -->
+      <path class="paintable" d="M 350,140 C 370,175 405,195 405,228 C 405,255 380,262 350,262 C 320,262 295,255 295,228 C 295,195 330,175 350,140 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <!-- Malatya Kayısısı -->
+      <circle class="paintable" cx="465" cy="212" r="45" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <!-- Yapraklar -->
+      <path class="paintable" d="M 275,168 Q 305,115 340,145 Q 312,178 275,168 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <path class="paintable" d="M 415,168 Q 445,110 492,138 Q 458,175 415,168 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <!-- İnce Belli Rize Çay Bardağı -->
+      <path class="paintable" d="M 600,265 Q 618,325 595,380 L 685,380 Q 662,325 680,265 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+      <ellipse class="paintable" cx="640" cy="390" rx="68" ry="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+      <path d="M 625,245 Q 615,220 630,200 M 652,245 Q 662,220 647,200" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" pointer-events="none"/>
+      <text x="400" y="482" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="21" fill="#0F172A" pointer-events="none">ÜRETEN TÜRKİYE · BEREKET SEPETİ</text>
+    `
+  }
+};
+
+let paintInited = false, activeColor = SAFE_PALETTE[0].hex, paintTool = 'fill', activeTpl = 'togg', paintHistory = [];
+let bCanvas = null, bCtx = null, isDrawing = false;
+
+function initPaintStage(){
+  if(paintInited) return;
+  paintInited = true;
+
+  bCanvas = $('brush-canvas');
+  bCtx = bCanvas.getContext('2d');
+
+  // Paleti oluştur
+  $('paletteGrid').innerHTML = SAFE_PALETTE.map((c, idx) =>
+    `<button class="swatch ${idx===0?'active':''}" data-c="${c.hex}" title="${c.name}" style="background:${c.hex}" type="button" aria-label="${c.name}"></button>`
+  ).join('');
+
+  $('paletteGrid').querySelectorAll('.swatch').forEach(sw => sw.addEventListener('click', () => {
+    sfx.click();
+    activeColor = sw.dataset.c;
+    $('paletteGrid').querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s === sw));
+  }));
+
+  // Şablon seçimi
+  $('tplGrid').querySelectorAll('.tpl-btn').forEach(btn => btn.addEventListener('click', () => {
+    sfx.click();
+    loadPaintTemplate(btn.dataset.tpl);
+  }));
+
+  // Araç değişimi
+  $('toolFill').addEventListener('click', () => setPaintTool('fill'));
+  $('toolBrush').addEventListener('click', () => setPaintTool('brush'));
+
+  // SVG Bölge Boyama
+  $('paint-svg').addEventListener('click', e => {
+    if(paintTool !== 'fill') return;
+    const shape = e.target.closest('.paintable');
+    if(!shape) return;
+    const prev = shape.getAttribute('fill') || '#FFFFFF';
+    paintHistory.push({ type:'fill', el:shape, prev });
+    shape.setAttribute('fill', activeColor);
+    sfx.paint();
+  });
+
+  // Serbest Fırça (Pointer Events)
+  const getPos = e => {
+    const r = bCanvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (bCanvas.width / r.width),
+      y: (e.clientY - r.top) * (bCanvas.height / r.height)
+    };
+  };
+  bCanvas.addEventListener('pointerdown', e => {
+    if(paintTool !== 'brush') return;
+    isDrawing = true;
+    try{ bCanvas.setPointerCapture(e.pointerId); }catch(_){}
+    paintHistory.push({ type:'brush', snap: bCtx.getImageData(0, 0, bCanvas.width, bCanvas.height) });
+    const p = getPos(e);
+    bCtx.beginPath();
+    bCtx.moveTo(p.x, p.y);
+    bCtx.strokeStyle = activeColor;
+    bCtx.lineWidth = Number($('brushSize').value) || 7;
+    bCtx.lineCap = 'round';
+    bCtx.lineJoin = 'round';
+  });
+  bCanvas.addEventListener('pointermove', e => {
+    if(!isDrawing || paintTool !== 'brush') return;
+    const p = getPos(e);
+    bCtx.lineTo(p.x, p.y);
+    bCtx.stroke();
+  });
+  const endDraw = () => { isDrawing = false; };
+  bCanvas.addEventListener('pointerup', endDraw);
+  bCanvas.addEventListener('pointercancel', endDraw);
+
+  // Geri Al & Temizle
+  $('btnUndo').addEventListener('click', () => {
+    sfx.click();
+    const last = paintHistory.pop();
+    if(!last){ toast('Geri alınacak işlem yok.'); return; }
+    if(last.type === 'fill' && last.el) last.el.setAttribute('fill', last.prev);
+    if(last.type === 'brush' && last.snap) bCtx.putImageData(last.snap, 0, 0);
+  });
+
+  $('btnClearArt').addEventListener('click', () => {
+    sfx.click();
+    loadPaintTemplate(activeTpl);
+    toast('Tuval temizlendi!');
+  });
+
+  $('btnDownloadArt').addEventListener('click', async () => {
+    sfx.ok();
+    const url = await composeExhibitionArtwork(true);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Ulkem_Yanimda_Sergi_${activeTpl}_${S.name.replace(/\s+/g,'_')}.png`;
+    a.click();
+    toast('🎨 Dijital Sergi eserin PNG olarak indirildi!');
+  });
+
+  $('btnFinishExhibition').addEventListener('click', async () => {
+    sfx.fanfare();
+    earnBadge('paint', 'v-paint');
+    addScore(50, $('btnFinishExhibition'));
+    S.artDataUrl = await composeExhibitionArtwork(false);
+    S.artTitle = PAINT_TEMPLATES[activeTpl].title.replace(/^[^\s]+\s*/, '');
+    goView('v-final');
+  });
+
+  loadPaintTemplate('togg');
+}
+
+function setPaintTool(mode){
+  sfx.click();
+  paintTool = mode;
+  $('toolFill').classList.toggle('active', mode === 'fill');
+  $('toolBrush').classList.toggle('active', mode === 'brush');
+  $('brushSizeWrap').style.display = mode === 'brush' ? 'flex' : 'none';
+  bCanvas.classList.toggle('pass-through', mode === 'fill');
+  $('paintModeHint').textContent = mode === 'fill'
+    ? '🪣 Boyamak istediğin alana dokun!'
+    : '🖌️ Parmağınla veya fareyle çizim yap!';
+}
+
+function loadPaintTemplate(key){
+  activeTpl = key;
+  const tpl = PAINT_TEMPLATES[key];
+  $('tplGrid').querySelectorAll('.tpl-btn').forEach(b => b.classList.toggle('active', b.dataset.tpl === key));
+  $('artCanvasTitle').textContent = tpl.title;
+  $('refPhotoImg').src = tpl.refImg;
+  $('refPhotoTitle').textContent = tpl.refCap;
+  $('paint-svg').innerHTML = tpl.svg;
+  if(bCtx) bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+  paintHistory = [];
+}
+
+/* SVG + Fırça katmanını yüksek kaliteli PNG olarak birleştirir */
+function composeExhibitionArtwork(withGalleryFrame){
+  return new Promise(resolve => {
+    const svgEl = $('paint-svg');
+    const xml = new XMLSerializer().serializeToString(svgEl);
+    const svgBlob = new Blob([xml], { type:'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.onload = () => {
+      const out = document.createElement('canvas');
+      out.width = withGalleryFrame ? 960 : 800;
+      out.height = withGalleryFrame ? 640 : 500;
+      const ctx = out.getContext('2d');
+
+      if(withGalleryFrame){
+        ctx.fillStyle = '#0F172A';
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(20, 20, out.width - 40, out.height - 40);
+        ctx.drawImage(img, 80, 62, 800, 500);
+        if(bCanvas) ctx.drawImage(bCanvas, 80, 62, 800, 500);
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 4;
+        ctx.strokeRect(80, 62, 800, 500);
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 20px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🇹🇷 ÜLKEM YANIMDA · DİJİTAL SERGİ — ÜRETEN TÜRKİYE', out.width/2, 48);
+        ctx.fillStyle = '#0D9488';
+        ctx.font = 'bold 19px Montserrat, sans-serif';
+        ctx.fillText(`Sanatçı: ${S.name}  •  ${PAINT_TEMPLATES[activeTpl].title.replace(/^[^\s]+\s*/,'')}`, out.width/2, 598);
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 800, 500);
+        ctx.drawImage(img, 0, 0, 800, 500);
+        if(bCanvas) ctx.drawImage(bCanvas, 0, 0, 800, 500);
+      }
+
+      URL.revokeObjectURL(url);
+      resolve(out.toDataURL('image/png'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(''); };
+    img.src = url;
+  });
+}
+
+/* =========================================================
+   9. FİNAL — DİJİTAL SERGİ SERTİFİKASI & İNDİRME
+   ========================================================= */
+async function initFinalStage(){
+  $('certStudentName').textContent = S.name;
+  $('certScore').textContent = S.score;
+  $('certTime').textContent = S.t0 ? fmtTime(Date.now() - S.t0) : '00:00';
+  $('certDate').textContent = new Date().toLocaleDateString('tr-TR');
+  $('certArtTitle').textContent = S.artTitle;
+
+  if(!S.artDataUrl && paintInited){
+    S.artDataUrl = await composeExhibitionArtwork(false);
+  }
+  if(S.artDataUrl){
+    $('certArtPreview').src = S.artDataUrl;
+  } else {
+    $('certArtPreview').src = 'gorseller/togg.jpg';
+  }
+  confetti(140);
+  sfx.fanfare();
+}
+
+$('btnDownloadCert').addEventListener('click', async () => {
+  sfx.click();
+  try{
+    if(typeof html2canvas !== 'function'){
+      toast('Sertifika indirme kütüphanesi yüklenemedi. İnterneti kontrol et.');
+      return;
+    }
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await html2canvas($('certNode'), { scale:2, backgroundColor:'#FFFFFF', useCORS:true });
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.95));
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Ureten_Turkiye_Sertifika_${S.name.replace(/\s+/g,'_')}.jpg`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 40000);
+    toast('🏅 Dijital Sergi Sertifikan indirildi!');
+  }catch(err){
+    toast('Sertifika indirilirken bir sorun oluştu.');
+  }
+});
+
+$('btnBackToPaint').addEventListener('click', () => { sfx.click(); goView('v-paint'); });
+$('btnReplayAll').addEventListener('click', () => { sfx.click(); location.reload(); });
+
+})();
+</script>
+</body>
+</html>
